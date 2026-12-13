@@ -1,10 +1,16 @@
 ---
 layout: default
 title: Diary
-description: Notes on what I build, learn and notice along the way.
+description: Daily reflections on philosophy, psychology, history, technology and physics.
 ---
 <h1>Diary<b>.</b></h1>
 <p>{{ page.description }}</p>
+{% if site.posts.size == 0 %}
+<section>
+  <strong>The first entry arrives on 1 January 2027.</strong>
+  <p>Until then, a question to carry with you. When does an ordinary day become a memory worth keeping?</p>
+</section>
+{% else %}
 <section aria-label="Writing activity">
 <div id="stats">{{ site.posts.size }} {% if site.posts.size == 1 %}entry{% else %}entries{% endif %}</div>
 <div id="grid"></div>
@@ -24,3 +30,4 @@ description: Notes on what I build, learn and notice along the way.
 <span hidden>{{ post.content | strip_html | escape }}</span></a>
 {% endfor %}
 <script src="diary.js"></script>
+{% endif %}
