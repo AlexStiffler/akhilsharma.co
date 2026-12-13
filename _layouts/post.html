@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<a href="{{ '/diary/' | relative_url }}">← All entries</a>
+<article>
+<p class="meta">{{ page.date | date: "%A, %d %B %Y" }} · {{ content | number_of_words | plus: 199 | divided_by: 200 }} min read</p>
+<h1>{{ page.title | escape }}</h1>
+<small>{% for tag in page.tags %}#{{ tag | escape }} {% endfor %}</small>
+{{ content }}
+</article>
+<nav>
+{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</nav>

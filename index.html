@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Akhil Sharma — developer, gamer, and lifelong learner. Full-stack engineer focused on cloud and automation.">
+  <title>Akhil Sharma — Software Engineer &amp; Curious Human</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5f7;
+      --muted: #9ca5b4;
+      --subtle: #6e7888;
+      --bg: #080b12;
+      --panel: rgba(20, 25, 36, .72);
+      --line: rgba(255, 255, 255, .09);
+      --cyan: #91f2e1;
+      --blue: #7295ff;
+      --violet: #a59aff;
+      --mono: "DM Mono", monospace;
+      --sans: "DM Sans", sans-serif;
+      --display: "Space Grotesk", sans-serif;
+      --max: 1160px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 83% 14%, rgba(70, 116, 204, .16), transparent 31rem),
+        radial-gradient(ellipse at 6% 55%, rgba(41, 163, 151, .075), transparent 33rem),
+        linear-gradient(180deg, #090c14 0%, #080b12 62%, #0a0d14 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .17;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); letter-spacing: .055em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--cyan); font: 11px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .site-header { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: background .25s, border-color .25s; }
+    .site-header.scrolled { background: rgba(8, 11, 18, .82); border-color: var(--line); backdrop-filter: blur(16px); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font: 600 18px var(--display); letter-spacing: -.06em; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 31px; color: #bac1cb; font-size: 12px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-status { display: flex; align-items: center; gap: 9px; color: #b8c2ce; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+
+    .hero { min-height: 780px; min-height: min(900px, 100svh); padding: 144px 0 84px; display: grid; align-items: center; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1fr .94fr; align-items: center; gap: 34px; }
+    .hero-copy { position: relative; z-index: 2; padding-bottom: 14px; }
+    .hero-copy .eyebrow { margin-bottom: 27px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 500 clamp(54px, 7.5vw, 102px)/.94 var(--display); letter-spacing: -.085em; margin: 0 0 23px; }
+    h1 .line { display: block; }
+    h1 .gradient { background: linear-gradient(108deg, #f4f6f7 5%, #b6c7da 54%, #88e7dc 96%); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .hero-role { font: 500 clamp(16px, 2vw, 20px) var(--display); letter-spacing: -.03em; color: #c7ced7; margin-bottom: 20px; }
+    .hero-role .slash { color: var(--subtle); margin: 0 4px; }
+    .hero-intro { color: var(--muted); max-width: 465px; font-size: 15px; line-height: 1.82; margin-bottom: 31px; }
+    .hero-intro strong { color: #e5e9ed; font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { min-height: 47px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 13px; border: 1px solid var(--line); border-radius: 5px; font: 11px var(--mono); transition: transform .2s, border-color .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(145,242,225,.5); }
+    .button.primary { color: #07110f; border-color: transparent; background: linear-gradient(110deg, #a6f5e3, #8acbfc); box-shadow: 0 10px 38px rgba(91, 194, 189, .15); }
+    .button.primary:hover { background: linear-gradient(110deg, #c2ffed, #a4d9ff); }
+    .button .arrow { font-size: 15px; line-height: 1; }
+    .hero-note { display: flex; align-items: center; gap: 14px; margin-top: 51px; color: var(--subtle); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .hero-note::before { content: ""; display: inline-block; width: 37px; height: 1px; background: #536276; }
+
+    .hero-art { min-height: 525px; position: relative; display: grid; place-items: center; perspective: 1100px; }
+    .halo { position: absolute; width: min(36vw, 455px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 41% 36%, rgba(122, 156, 230, .19), rgba(63, 96, 151, .07) 45%, transparent 69%); filter: blur(8px); }
+    .orbit { position: absolute; width: min(37vw, 470px); aspect-ratio: 1; border: 1px solid rgba(159, 190, 226, .13); border-radius: 50%; transform: rotateX(69deg) rotateZ(-16deg); box-shadow: 0 0 55px rgba(106, 139, 196, .055), inset 0 0 55px rgba(106, 139, 196, .04); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 16px 3px rgba(145, 242, 225, .44); }
+    .orbit::before { left: 19%; top: 14%; }
+    .orbit::after { right: 11%; bottom: 27%; width: 4px; height: 4px; background: #a59aff; box-shadow: 0 0 15px 4px rgba(165,154,255,.4); }
+    .portrait-frame { width: min(27vw, 318px); min-width: 250px; position: relative; padding: 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 5px; background: linear-gradient(145deg, rgba(220,235,255,.21), rgba(32,39,55,.74) 22%, rgba(13,17,26,.88) 75%, rgba(158,232,224,.17)); box-shadow: 22px 34px 90px rgba(0,0,0,.55), 0 0 52px rgba(94, 153, 184, .13); transform: rotateY(-11deg) rotateX(5deg) rotateZ(2deg); transform-style: preserve-3d; transition: transform .4s ease; }
+    .portrait-frame:hover { transform: rotateY(-5deg) rotateX(1deg) rotateZ(0deg) translateY(-4px); }
+    .portrait-frame img { display: block; width: 100%; aspect-ratio: .79; object-fit: cover; object-position: 50% 28%; filter: grayscale(100%) contrast(1.04); border-radius: 2px; }
+    .portrait-frame::before { content: ""; position: absolute; inset: -10px -10px 10px 10px; z-index: -1; border: 1px solid rgba(145,242,225,.21); border-radius: 5px; transform: translateZ(-16px); }
+    .photo-caption { position: absolute; bottom: 12px; left: 12px; right: 12px; padding: 34px 11px 11px; display: flex; justify-content: space-between; align-items: end; background: linear-gradient(transparent, rgba(3,6,10,.86)); color: #dce2e9; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .photo-caption span:last-child { color: var(--cyan); }
+    .float-card { position: absolute; z-index: 2; padding: 13px 15px; border: 1px solid rgba(199,213,232,.16); border-radius: 4px; background: rgba(15,20,30,.77); box-shadow: 0 16px 40px rgba(0,0,0,.25); backdrop-filter: blur(12px); transform: translateZ(45px); }
+    .float-card .label { display: block; color: var(--subtle); font: 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; margin-bottom: 4px; }
+    .float-card strong { display: block; color: #e7edf3; font: 500 12px var(--display); }
+    .float-card strong em { color: var(--cyan); font-style: normal; }
+    .card-location { left: 0; top: 27%; animation: bob 6s ease-in-out infinite; }
+    .card-stack { right: 0; bottom: 18%; animation: bob 6s ease-in-out -2s infinite; }
+    .index-mark { position: absolute; top: 7%; right: 4%; color: rgba(224,234,248,.35); writing-mode: vertical-rl; font: 9px var(--mono); letter-spacing: .1em; }
+    .grid-floor { position: absolute; right: -15%; bottom: 3%; width: 100%; height: 155px; z-index: -1; transform: perspective(290px) rotateX(61deg); transform-origin: bottom; opacity: .34; background-image: linear-gradient(rgba(133,162,203,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(133,162,203,.18) 1px, transparent 1px); background-size: 43px 43px; mask-image: linear-gradient(transparent 0%, black 45%, transparent 100%); }
+    .scroll-cue { position: absolute; left: max(24px, calc((100vw - var(--max)) / 2)); bottom: 33px; display: flex; align-items: center; gap: 11px; color: var(--subtle); font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .scroll-cue span { display: grid; place-items: center; width: 21px; height: 31px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; color: var(--cyan); font: 12px var(--sans); }
+
+    .section { padding: 117px 0; position: relative; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 47px; }
+    .section-heading .eyebrow { margin-bottom: 13px; }
+    h2 { font: 500 clamp(34px, 5vw, 55px)/1 var(--display); letter-spacing: -.07em; margin: 0; }
+    .section-aside { max-width: 300px; margin: 0 0 3px; color: var(--muted); font-size: 13px; }
+    .intro-panel { display: grid; grid-template-columns: .82fr 1.18fr; gap: 8%; padding: 38px 42px; border: 1px solid var(--line); border-radius: 6px; background: linear-gradient(125deg, rgba(20,26,38,.82), rgba(14,18,27,.48)); box-shadow: 0 20px 65px rgba(0,0,0,.14); }
+    .intro-title { align-self: center; }
+    .intro-title .big-number { color: rgba(145,242,225,.73); font: 12px var(--mono); letter-spacing: .1em; }
+    .intro-title h3 { margin: 17px 0 0; max-width: 310px; font: 500 29px/1.17 var(--display); letter-spacing: -.055em; }
+    .intro-body p { color: var(--muted); font-size: 14px; line-height: 1.9; margin-bottom: 17px; }
+    .intro-body p:last-of-type { margin-bottom: 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
+    .tag { padding: 6px 10px; border: 1px solid rgba(255,255,255,.1); border-radius: 3px; color: #bec8d4; font: 9px var(--mono); letter-spacing: .03em; }
+
+    .project-controls { display: flex; align-items: center; gap: 10px; }
+    .project-count { min-width: 84px; color: var(--muted); font: 10px var(--mono); letter-spacing: .06em; text-align: right; }
+    .project-arrow { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: rgba(255,255,255,.025); cursor: pointer; transition: border-color .2s, color .2s, opacity .2s; }
+    .project-arrow:not(:disabled):hover { border-color: var(--cyan); color: var(--cyan); }
+    .project-arrow:disabled { opacity: .35; cursor: not-allowed; }
+    .project-track { display: flex; align-items: stretch; gap: 14px; overflow-x: auto; padding: 5px 3px 18px; scroll-snap-type: x mandatory; scroll-padding-inline: 3px; scrollbar-color: rgba(145,242,225,.3) transparent; scrollbar-width: thin; overscroll-behavior-inline: contain; }
+    .project-track:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .project-track::-webkit-scrollbar { height: 4px; }
+    .project-track::-webkit-scrollbar-thumb { border-radius: 4px; background: rgba(145,242,225,.3); }
+    .project-card {
+      --accent: var(--cyan);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      min-height: 360px;
+      flex: 0 0 calc((100% - 14px) / 2);
+      scroll-snap-align: start;
+      padding: clamp(22px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%), var(--panel);
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .project-card.dictation { --accent: var(--violet); }
+    .project-card.matrix { --accent: #9befa4; }
+    .project-card.wall { --accent: #8db6ff; }
+    .project-card.password { --accent: #ffc885; }
+    .project-card:hover, .project-card:focus-visible {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      box-shadow: 0 18px 55px rgba(0,0,0,.24);
+    }
+    .project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .project-preview { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 108px; margin-bottom: 25px; border-bottom: 1px solid var(--line); padding: 0 0 20px; color: var(--accent); }
+    .project-preview span, .project-preview kbd {
+      padding: 7px 10px;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      border-radius: 5px;
+      background: rgba(8,11,18,.5);
+      font: 11px var(--mono);
+    }
+    .project-card .mono { color: var(--accent); font-size: 10px; }
+    .project-card h3 { margin: 8px 0 9px; font: 500 clamp(26px, 4vw, 34px)/1.1 var(--display); letter-spacing: -.055em; }
+    .project-card p { max-width: 390px; margin-bottom: 22px; color: var(--muted); font-size: 14px; }
+    .project-link { margin-top: auto; color: var(--accent); font: 12px var(--mono); }
+    .project-link span { display: inline-block; margin-left: 7px; transition: transform .2s; }
+    .project-card:hover .project-link span, .project-card:focus-visible .project-link span { transform: translate(3px, -3px); }
+
+    .experience { background: linear-gradient(180deg, transparent, rgba(19,25,37,.42) 20%, rgba(19,25,37,.42) 80%, transparent); }
+    .timeline { position: relative; margin-left: 10px; padding-left: 34px; border-left: 1px solid rgba(145,242,225,.24); }
+    .timeline-item { position: relative; display: grid; grid-template-columns: 200px 1fr; gap: 34px; padding: 0 0 40px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before { content: ""; position: absolute; left: -39px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--cyan); box-shadow: 0 0 15px rgba(145,242,225,.33); }
+    .time-date { color: var(--cyan); font: 10px var(--mono); letter-spacing: .06em; padding-top: 4px; }
+    .time-content { padding: 0 0 28px; border-bottom: 1px solid var(--line); }
+    .timeline-item:last-child .time-content { border-bottom: 0; padding-bottom: 0; }
+    .time-content h3 { margin: 0 0 4px; font: 500 20px var(--display); letter-spacing: -.04em; }
+    .time-content .role { color: #bec9d5; font-size: 12px; margin-bottom: 13px; }
+    .time-content p { max-width: 670px; color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
+    .milestone { color: #dae1e8; }
+
+    .life-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; perspective: 1200px; }
+    .life-card { min-height: 380px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #101520; transform-style: preserve-3d; transition: transform .25s ease, border-color .25s, box-shadow .25s; }
+    .life-card:hover { border-color: rgba(145,242,225,.27); box-shadow: 0 24px 60px rgba(0,0,0,.24); }
+    .life-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .39; filter: saturate(.6); transition: transform .5s ease, opacity .35s; }
+    .life-card:hover img { transform: scale(1.055); opacity: .53; }
+    .life-card.book img { object-position: center; }
+    .life-card.gaming img { object-position: center; }
+    .life-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,11,18,.02) 2%, rgba(8,11,18,.17) 38%, rgba(8,11,18,.94) 100%); }
+    .life-content { position: absolute; z-index: 1; inset: auto 22px 23px; transform: translateZ(24px); }
+    .life-index { color: var(--cyan); font: 10px var(--mono); letter-spacing: .1em; }
+    .life-content h3 { margin: 10px 0 9px; font: 500 25px var(--display); letter-spacing: -.055em; }
+    .life-content p { max-width: 320px; margin: 0; color: #b4bdc9; font-size: 12px; line-height: 1.7; }
+    .life-card.music img { object-fit: contain; object-position: center 38%; padding: 32px 22px 66px; filter: grayscale(1) invert(1); opacity: .27; }
+    .life-card.music:hover img { opacity: .36; }
+    .life-mark { position: absolute; z-index: 1; top: 19px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; color: #f3f5f7; font-size: 14px; backdrop-filter: blur(6px); }
+
+    .closing { padding: 22px 0 110px; }
+    .closing-panel { position: relative; overflow: hidden; padding: 49px 54px; border: 1px solid rgba(145,242,225,.18); border-radius: 6px; background: radial-gradient(ellipse at 92% 10%, rgba(109,146,255,.17), transparent 34%), linear-gradient(120deg, rgba(23,33,44,.82), rgba(14,20,29,.8)); }
+    .closing-panel::after { content: "AS"; position: absolute; right: 35px; top: 50%; transform: translateY(-54%); color: rgba(232,243,251,.045); font: 600 clamp(125px, 21vw, 250px)/1 var(--display); letter-spacing: -.13em; pointer-events: none; }
+    .closing-panel .eyebrow { margin-bottom: 16px; }
+    .closing-panel h2 { position: relative; z-index: 1; max-width: 690px; margin-bottom: 15px; font-size: clamp(35px, 5.3vw, 62px); }
+    .closing-panel p { position: relative; z-index: 1; max-width: 500px; color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .closing-panel .button { position: relative; z-index: 1; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 77px; display: flex; align-items: center; justify-content: space-between; color: var(--subtle); font: 9px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+    .footer-inner .brand { color: var(--ink); font: 600 15px var(--display); text-transform: none; letter-spacing: -.05em; }
+    .footer-inner .brand span { color: var(--cyan); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.1,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    @media (max-width: 850px) {
+      .hero { min-height: auto; padding: 146px 0 82px; }
+      .hero-grid { grid-template-columns: 1fr .82fr; gap: 10px; }
+      .hero-art { min-height: 445px; }
+      .portrait-frame { min-width: 210px; }
+      .card-location { left: -12px; top: 22%; }
+      .card-stack { right: -9px; bottom: 14%; }
+      .intro-panel { gap: 5%; padding: 30px; }
+      .life-card { min-height: 350px; }
+      .life-content { inset-inline: 17px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .nav { height: 67px; }
+      .nav-links { gap: 15px; font-size: 10px; }
+      .nav-links a[href="#experience"], .nav-links a[href="#interests"] { display: none; }
+      .nav-status { font-size: 8px; }
+      .hero { min-height: auto; padding: 128px 0 76px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 1px; }
+      .hero-copy { padding-bottom: 0; }
+      .hero-copy .eyebrow { margin-bottom: 20px; }
+      h1 { font-size: clamp(59px, 15vw, 88px); }
+      .hero-intro { max-width: 510px; font-size: 14px; }
+      .hero-note { margin-top: 29px; }
+      .hero-art { min-height: 425px; margin-top: -8px; }
+      .halo, .orbit { width: min(80vw, 390px); }
+      .portrait-frame { width: min(64vw, 275px); min-width: 220px; }
+      .card-location { left: 1%; top: 20%; }
+      .card-stack { right: 1%; bottom: 10%; }
+      .float-card { padding: 10px 12px; }
+      .index-mark { right: 4%; top: 2%; }
+      .scroll-cue { display: none; }
+      .section { padding: 78px 0; }
+      .section-heading { display: block; margin-bottom: 29px; }
+      .section-aside { margin-top: 16px; }
+      .intro-panel { grid-template-columns: 1fr; gap: 22px; padding: 24px 21px; }
+      .intro-title h3 { max-width: 100%; font-size: 26px; }
+      .timeline { margin-left: 3px; padding-left: 24px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; padding-bottom: 29px; }
+      .timeline-item::before { left: -29px; }
+      .time-date { font-size: 9px; }
+      .time-content { padding-bottom: 24px; }
+      .time-content h3 { font-size: 19px; }
+      .project-track { gap: 13px; }
+      .project-card { flex-basis: min(88%, 390px); min-height: 350px; }
+      .projects-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+      .project-controls { align-self: flex-end; }
+      .life-grid { grid-template-columns: 1fr; gap: 13px; }
+      .life-card { min-height: 350px; }
+      .closing { padding: 10px 0 72px; }
+      .closing-panel { padding: 33px 24px; }
+      .closing-panel::after { right: 11px; }
+      .footer-inner { min-height: 73px; gap: 12px; font-size: 8px; }
+    }
+    @media(max-width:480px){.nav-links a[href="#projects"],.nav-links a[href="#about"]{display:none}}
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Akhil Sharma, home">akhil<span>.</span>sharma</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Journey</a>
+        <a href="#projects">For fun</a>
+        <a href="#interests">Off screen</a>
+        <a href="diary/">Diary</a>
+        <a href="#contact">Say hello ↗</a>
+      </nav>
+      <div class="nav-status"><span class="dot" aria-hidden="true"></span> Open to ideas</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">A little bit of code. A lot of curiosity.</div>
+          <h1 id="hero-title"><span class="line">Hello, I’m</span><span class="line gradient">Akhil Sharma<span style="color:var(--cyan)">.</span></span></h1>
+          <p class="hero-role">Programmer <span class="slash">/</span> Gamer <span class="slash">/</span> Scholar</p>
+          <p class="hero-intro">I build <strong>software for the cloud</strong> and write automation for the work nobody wants to do twice. Full-stack engineer at TCS, team lead by day, book-and-guitar person after hours.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#experience">Explore my journey <span class="arrow">↘</span></a>
+            <a class="button" href="#interests">A few other interests <span class="arrow">↗</span></a>
+          </div>
+          <div class="hero-note">Currently building, always learning</div>
+        </div>
+        <div class="hero-art" aria-label="Portrait of Akhil Sharma">
+          <div class="halo"></div><div class="orbit"></div>
+          <div class="index-mark">Independent by nature · Curious by default</div>
+          <div class="portrait-frame">
+            <img src="https://hosting.renderforestsites.com/25552656/1333682/media/3f48778bd7851fc092321687e1515b48.png" alt="Akhil Sharma">
+            <div class="photo-caption"><span>New Delhi, India</span><span>Available for a good conversation</span></div>
+          </div>
+          <div class="float-card card-location"><span class="label">In my element</span><strong>Cloud <em>→</em> Automation</strong></div>
+          <div class="float-card card-stack"><span class="label">Languages of choice</span><strong>.NET <em>·</em> Python</strong></div>
+          <div class="grid-floor"></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span>↓</span> Scroll to explore</a>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">Beyond the job title</div><h2>What I’m about</h2></div>
+          <p class="section-aside">Good work happens when curiosity meets people who care.</p>
+        </div>
+        <div class="intro-panel reveal">
+          <div class="intro-title"><span class="big-number">01 / THE SHORT VERSION</span><h3>I like making the complicated feel simple.</h3></div>
+          <div class="intro-body">
+            <p>I’m a full-stack developer with a soft spot for <strong>.NET, Python, and automation</strong>. At TCS I’ve worked across application support, team leadership, and cloud migration—helping teams ship scalable platforms and spend less time on repetitive work.</p>
+            <p>Outside work, I’m usually reading something, playing guitar, or building an empire (Age of Empires III, to be precise). I love stories in every form: in old books, in great games, and in the way people make things.</p>
+            <div class="tag-list" aria-label="Areas of experience"><span class="tag">Full stack</span><span class="tag">Cloud migration</span><span class="tag">Automation</span><span class="tag">Team leadership</span><span class="tag">.NET</span><span class="tag">Python</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">One thing led to another</div><h2>The journey so far</h2></div>
+          <p class="section-aside">A few chapters from classrooms, first jobs, and the long middle of figuring it out.</p>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="time-date">DEC 2024 — NOW</div>
+            <div class="time-content"><h3>Tata Consultancy Services</h3><div class="role">Assistant Consultant · Cloud &amp; Automation</div><p>Working on the cloud migration of a legacy application and building automation for manual processes—taking the busywork out of day-to-day operations.</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="time-date">DEC 2021 — DEC 2024</div>
+            <div class="time-content"><h3>Tata Consultancy Services</h3><div class="role">IT Analyst · Team Lead</div><p>Stepped into a team lead role, balancing the needs of the team and the project while working directly with clients and helping deliver scalable automation platforms.</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="time-date">MAR 2020 — DEC 2021</div>
+            <div class="time-content"><h3>Tata Consultancy Services</h3><div class="role">System Engineer</div><p>Worked on a pharmaceutical project, supporting and building applications used by scientists. My first experience working with UK and US clients came in the middle of the shift to remote work.</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="time-date">OCT 2016 — JUN 2017</div>
+            <div class="time-content"><h3>Jupsoft Technologies</h3><div class="role">Web Developer</div><p>Joined a small startup after connecting through Naukri.com. A generous mentor and hands-on work gave me the foundation to become a developer.</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="time-date">JUN — JUL 2015</div>
+            <div class="time-content"><h3>HCL Technologies</h3><div class="role">Summer Intern</div><p>My first taste of corporate life—and a summer internship that helped me catch up on coursework.</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="time-date">2011 — 2016</div>
+            <div class="time-content"><h3>Lovely Professional University</h3><div class="role">B.Tech · Computer Science</div><p>A few years in a hostel, where online gaming and coding made for a pretty good education in their own right.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading projects-heading">
+          <div>
+            <div class="eyebrow">Side quests and small experiments</div>
+            <h2 id="projects-title">Built for the fun of it.</h2>
+          </div>
+          <div class="project-controls" aria-label="Project carousel controls">
+            <span class="project-count" id="project-count" aria-live="polite" aria-atomic="true">01–02 / 05</span>
+            <button class="project-arrow" id="project-prev" type="button" aria-label="Show previous project" aria-controls="projects-track" disabled>←</button>
+            <button class="project-arrow" id="project-next" type="button" aria-label="Show next project" aria-controls="projects-track">→</button>
+          </div>
+        </div>
+        <div class="project-track" id="projects-track" role="region" aria-label="Side projects" tabindex="0">
+          <a class="project-card" href="https://alexstiffler.github.io/say-the-thing/" aria-labelledby="skip-hello-title" aria-describedby="skip-hello-description">
+            <div class="project-preview" aria-hidden="true"><span>Hey!</span> → <span>Hey! Can you help?</span></div>
+            <div class="mono">Interactive guide</div>
+            <h3 id="skip-hello-title">Skip Hello</h3>
+            <p id="skip-hello-description">A playful guide to better async chat. See how putting your question in the first message saves everyone a round trip.</p>
+            <div class="project-link" aria-hidden="true">Try the guide <span>↗</span></div>
+          </a>
+          <a class="project-card dictation" href="https://alexstiffler.github.io/bolo-bhai" aria-labelledby="bolo-bhai-title" aria-describedby="bolo-bhai-description">
+            <div class="project-preview" aria-hidden="true"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> → <span>Speak</span></div>
+            <div class="mono">Windows app</div>
+            <h3 id="bolo-bhai-title">Bolo Bhai</h3>
+            <p id="bolo-bhai-description">Offline voice dictation for Windows. Hold Ctrl + Shift and speak, then release to insert the text into the app you’re using.</p>
+            <div class="project-link" aria-hidden="true">Explore the app <span>↗</span></div>
+          </a>
+          <a class="project-card matrix" href="https://alexstiffler.github.io/waste-your-life/" aria-labelledby="waste-your-life-title" aria-describedby="waste-your-life-description">
+            <div class="project-preview" aria-hidden="true"><span>VISIBLE TIME</span> → <span>ACHIEVEMENT</span></div>
+            <div class="mono">Browser experiment</div>
+            <h3 id="waste-your-life-title">Waste Your Life</h3>
+            <p id="waste-your-life-description">A Matrix-inspired browser time tracker: stay on the page to unlock character milestones, compare lifetime totals on its leaderboard, and make a fictional certificate of wasted life.</p>
+            <div class="project-link" aria-hidden="true">Enter the Matrix <span>↗</span></div>
+          </a>
+          <a class="project-card wall" href="https://alexstiffler.github.io/tallest-wall/" aria-labelledby="tallest-wall-title" aria-describedby="tallest-wall-description">
+            <div class="project-preview" aria-hidden="true"><span>VISIT 01</span> ↕ <span>+80 PX</span></div>
+            <div class="mono">Shared internet monument</div>
+            <h3 id="tallest-wall-title">The Internet’s Tallest Wall</h3>
+            <p id="tallest-wall-description">A shared internet monument that adds an 80-pixel row for each visit. Browse the growing wall and arrival log; full IP addresses are not stored.</p>
+            <div class="project-link" aria-hidden="true">Watch it grow <span>↗</span></div>
+          </a>
+          <a class="project-card password" href="https://alexstiffler.github.io/password-challenge/" aria-labelledby="password-challenge-title" aria-describedby="password-challenge-description">
+            <div class="project-preview" aria-hidden="true"><span>ORBIT</span> → <span>duck/duck + TAX</span></div>
+            <div class="mono">Password puzzle</div>
+            <h3 id="password-challenge-title">Orkut’s Password Challenge</h3>
+            <p id="password-challenge-description">A restaurant-themed puzzle: use a made-up password to pass 12 increasingly absurd rules, from a table number and duck seating to a backward stamp.</p>
+            <div class="project-link" aria-hidden="true">Take the challenge <span>↗</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interests">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">And after the laptop closes</div><h2>Off screen</h2></div>
+          <p class="section-aside">A few things I come back to when it’s time to step away from the keyboard.</p>
+        </div>
+        <div class="life-grid">
+          <article class="life-card book reveal">
+            <img src="https://miro.medium.com/1*xrCpXYOYZEIo-CjyAAqfDw.jpeg" alt="Books and reading" loading="lazy">
+            <div class="life-mark" aria-hidden="true">↗</div>
+            <div class="life-content"><span class="life-index">01 — BETWEEN THE COVERS</span><h3>Books &amp; stories</h3><p>My reading life started with David Copperfield in Class 3. These days it wanders between classics, novels, and mythology.</p></div>
+          </article>
+          <article class="life-card music reveal">
+            <img src="https://static.cdnlogo.com/logos/l/53/linkin-park.svg" alt="Linkin Park logo" loading="lazy">
+            <div class="life-mark" aria-hidden="true">♪</div>
+            <div class="life-content"><span class="life-index">02 — ALWAYS ON REPEAT</span><h3>Linkin Park. No skips.</h3><p>Die-hard Linkin Park fan. Their music is always in rotation, and I love picking up the guitar when a favorite track comes on.</p></div>
+          </article>
+          <article class="life-card gaming reveal">
+            <img src="https://hosting.renderforestsites.com/25552656/1333682/media/a47c5ef7df72249e5d51e286f20f91ea.jpg" alt="PC gaming setup" loading="lazy">
+            <div class="life-mark" aria-hidden="true">⌘</div>
+            <div class="life-content"><span class="life-index">03 — ONE MORE TURN</span><h3>Games &amp; good stories</h3><p>PC gamer since 2007. Long, cinematic stories like RDR2—and Age of Empires III with college friends—still do it for me.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="wrap">
+        <div class="closing-panel reveal">
+          <div class="eyebrow">That’s the quick tour</div>
+          <h2>Good conversations start with a simple hello.</h2>
+          <p>If you’d like to talk technology, books, games, music—or your own next big idea—I’d be glad to hear from you.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top">akhil<span>.</span>sharma</a><span>© <span id="year">2026</span> · Made with curiosity in India</span><a href="#top">Back to top ↑</a></div></footer>
+  <script>
+    const header = document.querySelector('.site-header');
+    const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    const projectTrack = document.querySelector('#projects-track');
+    const projectCards = [...projectTrack.querySelectorAll('.project-card')];
+    const projectCount = document.querySelector('#project-count');
+    const projectPrev = document.querySelector('#project-prev');
+    const projectNext = document.querySelector('#project-next');
+    const projectStep = () => {
+      const gap = parseFloat(getComputedStyle(projectTrack).gap) || 0;
+      return projectCards[0].getBoundingClientRect().width + gap;
+    };
+    const updateProjectCount = () => {
+      const step = projectStep();
+      if (!step) return;
+      const gap = parseFloat(getComputedStyle(projectTrack).gap) || 0;
+      const first = Math.min(projectCards.length - 1, Math.max(0, Math.round(projectTrack.scrollLeft / step)));
+      const visible = Math.max(1, Math.floor((projectTrack.clientWidth + gap) / step));
+      const last = Math.min(projectCards.length, first + visible);
+      const format = value => String(value).padStart(2, '0');
+      const countText = `${format(first + 1)}–${format(last)} / ${format(projectCards.length)}`;
+      if (projectCount.textContent !== countText) projectCount.textContent = countText;
+      projectPrev.disabled = projectTrack.scrollLeft <= 1;
+      projectNext.disabled = projectTrack.scrollLeft + projectTrack.clientWidth >= projectTrack.scrollWidth - 1;
+    };
+    const scrollProjects = direction => projectTrack.scrollBy({
+      left: direction * projectStep(),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+    projectPrev.addEventListener('click', () => scrollProjects(-1));
+    projectNext.addEventListener('click', () => scrollProjects(1));
+    projectTrack.addEventListener('scroll', () => requestAnimationFrame(updateProjectCount), { passive: true });
+    window.addEventListener('resize', updateProjectCount);
+    window.addEventListener('load', updateProjectCount, { once: true });
+    updateProjectCount();
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.life-card').forEach(card => {
+        card.addEventListener('pointermove', event => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          card.style.transform = `rotateY(${x * 5}deg) rotateX(${y * -5}deg) translateY(-3px)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    }
+  </script>
+</body>
+</html>

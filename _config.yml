@@ -1,0 +1,11 @@
+title: Akhil Sharma
+timezone: Asia/Kolkata
+permalink: /diary/:year/:month/:day/:title/
+plugins: [jekyll-feed, jekyll-sitemap]
+defaults:
+  - scope:
+      type: posts
+      path: ""
+    values:
+      layout: post
+exclude: [README.md]

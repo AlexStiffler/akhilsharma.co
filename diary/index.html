@@ -1,0 +1,26 @@
+---
+layout: default
+title: Diary
+description: Notes on what I build, learn and notice along the way.
+---
+<h1>Diary<b>.</b></h1>
+<p>{{ page.description }}</p>
+<section aria-label="Writing activity">
+<div id="stats">{{ site.posts.size }} {% if site.posts.size == 1 %}entry{% else %}entries{% endif %}</div>
+<div id="grid"></div>
+</section>
+<form hidden role="search">
+<input type="search" placeholder="Search entries…" aria-label="Search entries">
+<select aria-label="Filter by tag"><option value="">All tags</option>{% for tag in site.tags %}<option>{{ tag[0] | escape }}</option>{% endfor %}</select>
+</form>
+<p id="empty" role="status" hidden>No entries found. Try another word or tag.</p>
+{% for post in site.posts %}
+{% assign month = post.date | date: "%B %Y" %}
+{% if month != last %}<h2>{{ month }}</h2>{% assign last = month %}{% endif %}
+<a class="entry" href="{{ post.url | relative_url }}" data-tags="{{ post.tags | jsonify | escape }}" data-words="{{ post.content | number_of_words }}">
+<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d %b" }}</time>
+<div><strong>{{ post.title | escape }}</strong><p>{{ post.description | escape }}</p>
+<small>{% for tag in post.tags %}#{{ tag | escape }} {% endfor %}</small></div><b>↗</b>
+<span hidden>{{ post.content | strip_html | escape }}</span></a>
+{% endfor %}
+<script src="diary.js"></script>
