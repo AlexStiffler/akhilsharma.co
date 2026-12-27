@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="{{ '/diary/style.css' | relative_url }}">
 {% if page.preview_image %}
-{% assign preview = page.preview_image | absolute_url %}
+{% assign preview = page.preview_image | absolute_url | replace_first: 'http://', 'https://' %}
 <meta property="og:type" content="article">
-<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:url" content="{{ page.url | absolute_url | replace_first: 'http://', 'https://' }}">
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.description | escape }}">
 <meta property="og:image" content="{{ preview }}">
