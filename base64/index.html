@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Base64 Converter</title>
+<style>
+*{box-sizing:border-box}body{background:#101011;color:#f6f5f2;font:15px 'Segoe UI',sans-serif;margin:0;--y:#ffca46;--line:#323234;--gray:#abaab0}main,nav{width:min(1100px,91%);margin:auto}header{border-bottom:1px solid #272729}nav,section,footer,button,label,strong,aside{display:flex;align-items:center;gap:9px}nav{height:76px}strong{font-size:22px;letter-spacing:-1px}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}strong svg{width:33px;height:33px;color:var(--y)}aside,label,footer{font-size:14px;color:var(--gray)}aside,label,footer span{margin-left:auto}aside svg{color:var(--y)}article{position:relative;padding:68px 0 46px}canvas{position:absolute;right:0;top:12%;width:44%;height:83%;z-index:-1}h1{font-size:clamp(35px,4vw,56px);letter-spacing:-.055em;margin:0;font-weight:650}b{color:var(--y)}p{color:var(--gray);font-size:17px;margin:13px 0 0}section{margin-bottom:21px}button,label{cursor:pointer}button{background:none;border:none;color:#bdbdc3;font:600 14px 'Segoe UI',sans-serif;padding:10px 16px;border-radius:8px;justify-content:center}button:hover{background:#333336;color:white}button:disabled{opacity:.5;cursor:default}div{display:flex;background:#202022;padding:4px;border:1px solid var(--line);border-radius:12px}div button{min-width:118px}button.active,#copy{background:var(--y);color:#18150c}#copy:hover{background:#ffda78}input{appearance:none;width:34px;height:20px;border-radius:20px;background:#444;cursor:pointer;margin:0}input:before{content:'';display:block;margin:3px;background:#ddd;width:14px;height:14px;border-radius:100%}input:checked{background:var(--y)}input:checked:before{transform:translateX(14px);background:#171717}
+#panels{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:24px;position:relative}figure{margin:0;background:#19191b;border:1px solid #363639;border-radius:16px;overflow:hidden;min-width:0}figure:focus-within{border-color:#977d43}figure section,footer{margin:0;padding:0 21px;height:66px}figure section{border-bottom:1px solid var(--line);font-weight:600;font-size:16px}figure section>svg{color:var(--y)}figure button{margin-left:auto;padding:8px}textarea{display:block;width:100%;height:clamp(220px,33vh,390px);resize:none;background:transparent;border:none;outline:none;color:#eee;font:16px/1.65 Consolas,monospace;padding:22px;overflow-wrap:anywhere}textarea::placeholder{color:#898990}footer{border-top:1px solid var(--line);font-size:13px}footer span{margin:0 auto 0 0}#copy{padding:10px 18px}#swap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:44px;height:44px;padding:0;background:#28282b;border:1px solid #454548;color:white;box-shadow:0 0 0 5px #101011}#swap:hover{color:var(--y)}#error{color:#ff968a}details{margin:30px 0;color:var(--gray)}details summary{display:flex;align-items:center;gap:8px;cursor:pointer;width:fit-content;font-size:14px}details p{font-size:15px;line-height:1.6;max-width:660px}
+@media(max-width:800px){canvas{width:32%}p{max-width:62%}}
+@media(max-width:680px){nav{height:62px}aside{font-size:12px}article{padding:32px 0}canvas{display:none}p{max-width:none;font-size:15px}#panels{grid-template-columns:1fr}textarea{height:160px}div button{min-width:0;padding:9px;font-size:13px}label{font-size:12px;gap:5px}figure section,footer{height:54px;padding:0 13px}#swap svg{transform:rotate(90deg)}}
+</style>
+<header><nav><strong><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 7 12 2 22 7 12 12Z"/><path d="M2 12 12 17 22 12M2 17 12 22 22 17"/></svg>Base64</strong><aside><i data-i="shield"></i>Runs locally in your browser</aside></nav></header>
+<main><article><canvas width="980" height="360"></canvas><h1>Base64 Converter<b>.</b></h1><p>Encode and decode text instantly in your browser.</p></article>
+<section><div><button id="enc" class="active"><i data-i="right"></i>Encode</button><button id="dec"><i data-i="left"></i>Decode</button></div><label><input type="checkbox" id="safe">URL-safe</label></section>
+<section id="panels">
+<figure><section><i data-i="type"></i><span id="a">Plain text</span><button id="clear"><i data-i="trash"></i>Clear</button></section><textarea aria-labelledby="a" id="src" spellcheck="false"></textarea><footer><span id="count"></span><button id="paste"><i data-i="paste"></i>Paste</button></footer></figure>
+<button id="swap" title="Swap input and output" aria-label="Swap input and output"><i data-i="swap"></i></button>
+<figure><section><i data-i="code"></i><span id="b">Base64</span><button id="save" aria-label="Download output" title="Download output"><i data-i="down"></i></button></section><textarea id="dst" aria-labelledby="b" readonly></textarea><footer><span id="size"></span><button id="copy"><i data-i="copy"></i>Copy</button></footer></figure>
+</section>
+<p id="error" role="status"></p><details><summary><i data-i="help"></i>What is Base64?</summary><p>Base64 represents bytes as text. This tool uses UTF-8 for plain text. URL-safe mode replaces + and / with - and _ and omits trailing padding. Base64 is reversible and provides no encryption.</p></details></main>
+<script>
+const $=id=>document.getElementById(id),src=$('src'),dst=$('dst'),safe=$('safe')
+const paths={shield:'M12 2 21 6V11Q21 18 12 22Q3 18 3 11V6Z M8 12l3 3 5-6',right:'M4 12H20M14 6l6 6-6 6',left:'M20 12H4M10 6l-6 6 6 6',type:'M4 7V4H20V7M12 4V20M8 20H16',code:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',trash:'M3 6H21M9 6V3H15V6M6 6l1 15H17L18 6M10 10V17M14 10V17',paste:'M8 5H5V21H19V5H16M8 3H16V7H8Z',down:'M12 3V15M7 10l5 5 5-5M4 16V21H20V16',copy:'M9 9H21V21H9ZM5 15H3V3H15V5',swap:'M3 8H21L17 4M21 16H3L7 20',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.1'}
+document.querySelectorAll('i').forEach(i=>i.outerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i.dataset.i]+'"/></svg>')
+let decode=false
+function convert(s,d,url){
+if(d){
+s=s.replace(/\s/g,'')
+if(url)s=s.replaceAll('-','+').replaceAll('_','/')
+return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
+}
+let bytes=new TextEncoder().encode(s),raw=''
+for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192))
+let r=btoa(raw)
+return url?r.replaceAll('+','-').replaceAll('/','_').replace(/=+$/,''):r
+}
+function update(){
+$('error').textContent=''
+for(let id of ['enc','dec']){
+let active=(id==='dec')===decode
+$(id).classList.toggle('active',active)
+$(id).setAttribute('aria-pressed',active)
+}
+$('a').textContent=decode?'Base64':'Plain text'
+$('b').textContent=decode?'Plain text':'Base64'
+src.placeholder=decode?'Paste Base64 here...':'Type or paste text here...'
+dst.placeholder=(decode?'Decoded':'Encoded')+' text will appear here...'
+try{dst.value=convert(src.value,decode,safe.checked)}catch{dst.value='';$('error').textContent='Enter valid Base64 containing UTF-8 text. For - or _, enable URL-safe mode.'}
+for(let [id,t] of [['count',src],['size',dst]]){
+let n=Array.from(t.value).length
+$(id).textContent=n.toLocaleString()+' character'+(n===1?'':'s')
+}
+$('save').disabled=$('copy').disabled=!dst.value
+}
+src.oninput=safe.onchange=update
+$('enc').onclick=()=>{decode=false;update()}
+$('dec').onclick=()=>{decode=true;update()}
+$('swap').onclick=()=>{if(dst.value||!src.value){src.value=dst.value;decode=!decode;update()}}
+$('clear').onclick=()=>{src.value='';update();src.focus()}
+$('paste').onclick=async()=>{try{src.value=await navigator.clipboard.readText();update()}catch{src.focus();$('error').textContent='Use Ctrl+V or Command+V to paste.'}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dst.value);$('error').textContent='';$('copy').lastChild.nodeValue='Copied!';setTimeout(()=>$('copy').lastChild.nodeValue='Copy',1500)}catch{dst.select();$('error').textContent='Use Ctrl+C or Command+C to copy.'}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dst.value],{type:'text/plain'}));a.download=decode?'decoded.txt':'base64.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+update()
+let ctx=document.querySelector('canvas').getContext('2d')
+for(let j=0;j<23;j++)for(let x=0;x<980;x+=10){
+let u=x/980,y=180+(j-11)*5+89*Math.sin(8*u+j*.1)*Math.sin(Math.PI*u)+35*Math.cos(u*14+j*.07)
+ctx.fillStyle='rgba(255,195,56,'+Math.sin(Math.PI*u)*(.45+.46*Math.cos(j*.24))+')'
+ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill()
+}
+</script></html>
+
