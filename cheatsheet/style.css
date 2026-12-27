@@ -74,3 +74,6 @@ nav a::after{content:attr(data-count);margin-left:auto;opacity:.65;font:12px var
  #filters{position:static}
 }
 @media(max-width:450px){#version{display:block;max-width:72%}h1{font-size:9vw}}
+
+.more{background:white;color:black;border-radius:8px;padding:10px 18px;margin-bottom:28px}
+@media(max-height:600px){#filters{position:static}}
