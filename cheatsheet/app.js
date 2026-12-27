@@ -1,6 +1,17 @@
 const $ = s => document.querySelector(s)
 const input = $('input')
 const escapeHTML = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const picker=$('#picker')
+picker.add(new Option('Search results · choose technology',''))
+picker.options[0].disabled=true
+for(const [id,s] of Object.entries(sheets)) picker.add(new Option(s.name+' · '+s.cards.length+' examples',id))
+picker.onchange=()=>{location.hash=picker.value; reset()}
+$('#example').onclick=()=>{
+  $('#welcome').open=false
+  input.value='Git accidental staging'
+  input.oninput()
+  input.focus()
+}
 let topic = 'All', timer
 function highlight(code){
   return escapeHTML(code.trimEnd()).replace(/(#[^\n]* |\/\/[^\n]*)$|\b(const|let|def|import|function|class|export|return|from|async|await|for|in|if|else|using|var|public|new|print|int|auto|void|true|false|None)\b/gm,
@@ -23,9 +34,11 @@ async function copy(code,btn){
 function render(){
   const key = Object.hasOwn(sheets,location.hash.slice(1)) ? location.hash.slice(1) : 'python'
   const sheet=sheets[key], q=input.value.toLowerCase().trim()
+  picker.value=q?'':key
+  $('#welcome').hidden=!!q
   const nav=$('nav')
   nav.innerHTML=Object.entries(sheets).map(([id,s])=>
-    '<a href="#'+id+'" '+(!q&&id===key?'aria-current="page"':'')+'><img width="20" height="20" alt="" src="'+s.icon+'.svg">'+s.name+'</a>').join('')
+    '<a data-count="'+s.cards.length+'" href="#'+id+'" '+(!q&&id===key?'aria-current="page"':'')+'><img width="20" height="20" alt="" src="'+s.icon+'.svg">'+s.name+'</a>').join('')
   if(!q){
     const active=nav.querySelector('[aria-current]')
     nav.scrollLeft=active.offsetLeft-nav.offsetLeft-10
@@ -43,12 +56,15 @@ function render(){
     '<button aria-pressed="'+(topic===t)+'">'+t+'</button>').join('')
   $('#filters').onclick=e=>{
     if(e.target.tagName!=='BUTTON')return
+    const top=$('#filters').getBoundingClientRect().top
     topic=q?'All':e.target.textContent
     input.value=''
     render()
+    if(!q && top<=77 && innerWidth>850) scrollTo(0,$('#intro').getBoundingClientRect().bottom+scrollY-76)
+    else scrollTo(0,0)
   }
   const groups=q?Object.values(sheets).map(s=>[s.name,s.cards.filter(c=>{
-    const text=[s.name,...c].join(' ').toLowerCase()
+    const text=[s.name,s.icon,...c].join(' ').toLowerCase()
     return q.split(/\s+/).every(word=>text.includes(word))
   })]):topics.slice(1).filter(t=>topic==='All'||topic===t).map(t=>[t,sheet.cards.filter(c=>c[0]===t)])
   const output=$('#results')
@@ -79,6 +95,6 @@ window.onhashchange=reset
 input.oninput=()=>{render();scrollTo(0,0)}
 document.onkeydown=e=>{
   if(e.key==='/'&&e.target!==input&&!e.ctrlKey&&!e.metaKey){e.preventDefault();input.focus()}
-  if(e.key==='Escape'){reset();input.blur()}
+  if(e.key==='Escape' && e.target!==picker){reset();input.blur()}
 }
 render()
