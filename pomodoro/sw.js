@@ -1,7 +1,7 @@
 const prefix = 'akhil-pomodoro-'
-const cacheName = prefix + 'v3'
+const cacheName = prefix + 'v4'
 const base = self.registration.scope
-const assets = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','OFL.txt']
+const assets = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','OFL.txt','guide/','afterglow.mp3','dawn-notes.mp3','night-ferry.mp3']
   .map(path => new URL(path, base).href)
 
 self.addEventListener('install', event => {
@@ -29,6 +29,18 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName)
     const cached = await cache.match(key)
+    if (cached && key.endsWith('.mp3') && req.headers.has('range')) {
+      const match = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range'))
+      if (!match) return cached
+      const audio = await cached.blob()
+      const start = Number(match[1])
+      const end = Math.min(audio.size-1,match[2] ? Number(match[2]) : audio.size-1)
+      if (start>end) return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+audio.size}})
+      return new Response(audio.slice(start,end+1),{status:206,headers:{
+        'Content-Type':'audio/mpeg','Content-Range':'bytes '+start+'-'+end+'/'+audio.size,
+        'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'
+      }})
+    }
     if (cached && (key !== base || !self.navigator.onLine)) return cached
     try {
       const response = await fetch(req)
