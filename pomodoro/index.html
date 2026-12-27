@@ -148,7 +148,7 @@ section:not(#timer) .down,footer{bottom:var(--dock-gap)}
 <div id="chart"></div><p id="summary"></p><a class="solid pill" href="#timer">Back to timer ↑</a></article>
 <footer><a class="coffee" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza ↗</a></footer></section></main>
 
-<div role="status" hidden id="toast"></div><dialog id="skyDialog"><h2>Local sky</h2><p id="weatherStatus" role="status">Using device time with estimated sunrise at 6 am and sunset at 6 pm.</p><p>Allow location to match the sky to your sunrise, sunset and weather. Rounded coordinates (one decimal place) go to Open-Meteo. This browser remembers your choice.</p><div class="row"><button class="solid" id="enableSky">Use my location</button><button onclick="this.closest('dialog').close()">Close</button></div><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo ↗</a></dialog><dialog id="panel"><h2>Timer settings</h2><p>Set intervals in minutes.</p><label>Focus<input type="number"></label><label>Short break<input type="number"></label><label>Long break<input type="number"></label><label>End sound<input type="checkbox" id="sound"></label><label>Time’s up sound<select id="alarm"><option>Chime</option><option>Afterglow · 12s</option></select></label><label>Desktop alerts<button id="notify">Enable</button></label><small id="notice"></small><p>Changing the current duration resets the timer.</p><div class="row"><button onclick="panel.close()">Cancel</button><button class="solid" id="save">Save</button></div>
+<div role="status" hidden id="toast"></div><dialog id="skyDialog"><h2>Local sky</h2><p id="weatherStatus" role="status">Using device time with estimated sunrise at 6 am and sunset at 6 pm.</p><p>Allow location to match the sky to your sunrise, sunset and weather. Rounded coordinates (one decimal place) go to Open-Meteo. This browser remembers your choice.</p><div class="row"><button class="solid" id="enableSky">Use my location</button><button onclick="this.closest('dialog').close()">Close</button></div><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo ↗</a></dialog><dialog id="panel"><h2>Timer settings</h2><p>Set intervals in minutes.</p><label>Focus<input type="number"></label><label>Short break<input type="number"></label><label>Long break<input type="number"></label><label>End sound<input type="checkbox" id="sound"></label><label>Time’s up sound<select id="alarm"><option>Chime</option><option>Afterglow · 12s</option></select></label><label>Session alerts<button id="notify">Enable</button></label><small id="notice"></small><p>Changing the current duration resets the timer.</p><div class="row"><button onclick="panel.close()">Cancel</button><button class="solid" id="save">Save</button></div>
 <details id="setup"><summary>Install &amp; offline use</summary>
 <p id="installHelp">Use your browser’s Install app or Add to Home Screen option. On iPhone or iPad, open in Safari and choose Share → Add to Home Screen.</p>
 <button class="solid" id="installApp" hidden>Install Pomodoro</button></details>
@@ -439,9 +439,10 @@ document.addEventListener('visibilitychange',syncMotion)
 syncMotion()
 try{if(localStorage.skyOn==='yes')locationMode(true)}catch{}
 
+let deadlineId,armedEnd
 let state={history:{},goal:4,alerts:false,mins:[25,5,15],mode:0,end:0,left:1500,tasks:[],sessions:0,minutes:0,day:'',sound:true,round:0}
 try{Object.assign(state,JSON.parse(localStorage.pomodoroDay))}catch{}
-function persist(){try{localStorage.pomodoroDay=JSON.stringify(state)}catch{}}
+function persist(){armDeadline();try{localStorage.pomodoroDay=JSON.stringify(state)}catch{}}
 let modes=[...document.querySelectorAll('#timer .modes button')],inputs=[...document.querySelectorAll('dialog input[type=number]')],audio
 function ready(){if(window.AudioContext&&state.sound){audio??=new AudioContext();audio.resume()}}
 function ring(){
@@ -492,13 +493,22 @@ $('start').innerHTML='<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:n
 $('cycle').innerHTML=Array.from({length:4},(_,i)=>'<i class="dot '+(i<state.round?'filled':'')+'"></i>').join('')+'<span>'+state.round+' of 4</span>'
 }
 function select(i){state.mode=i;state.left=state.mins[i]*60;state.end=0;persist();draw();showStats()}
+
+function armDeadline(){
+ if(armedEnd===state.end)return
+ clearTimeout(deadlineId)
+ armedEnd=state.end
+ if(armedEnd)deadlineId=setTimeout(tick,Math.max(0,armedEnd-Date.now()))
+}
 function tick(){
+armDeadline()
 let today=new Date().toDateString()
 if(state.day!==today){state.day=today;state.minutes=state.sessions=0;persist();showStats()}
 if(!state.end)return
 let n=Math.ceil((state.end-Date.now())/1000)
 if(n<=0){
-ring()
+const deadline=state.end
+try{ring()}catch{}
 let finished=new Date(state.end).toDateString()
 let message='Break finished. Ready to focus?'
 if(!state.mode){
@@ -508,7 +518,7 @@ if(finished===today){state.minutes=record.minutes;state.sessions=record.sessions
 message=record.sessions===state.goal?'Daily goal reached! Your star is unlocked.':'Focus complete. Time for a break.'
 state.round=state.round%4+1;select(state.round===4?2:1)}
 else{if(state.round===4)state.round=0;select(0)}
-announce(message)
+announce(message,deadline)
 }else if(n!==state.left){state.left=n;draw()}
 }
 modes.forEach((el,i)=>el.onclick=()=>{if(i!==state.mode){if(i===0&&state.round===4)state.round=0;select(i)}})
@@ -555,18 +565,28 @@ $('reward').textContent=state.sessions+' of '+state.goal+(won?' · ★ Star earn
 }
 goals.forEach(b=>b.onclick=()=>{tick();state.goal=+b.textContent;if(state.sessions>=state.goal)state.history[state.day].star=true;persist();progressView()})
 let toastTimeout
-function announce(text){
+async function announce(text,deadline){
 $('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimeout)
 toastTimeout=setTimeout(()=>$('toast').hidden=true,7500)
 if(state.alerts&&window.Notification?.permission==='granted'){
-try{let note=new Notification('Pomodoro',{body:text});note.onclick=()=>{window.focus();note.close()}}
-catch{$('notice').textContent='Desktop delivery unavailable. In-page alerts are active.'}
+const options={body:text,tag:'pomodoro-end-'+deadline,icon:'./icon-192.png',timestamp:deadline,data:{deadline}}
+try{
+ const registration=await navigator.serviceWorker?.getRegistration()
+ if(registration?.active&&registration.showNotification){
+  await registration.showNotification('Pomodoro Timer',options)
+  return
+ }
+}catch{}
+try{
+ const note=new Notification('Pomodoro Timer',options)
+ note.onclick=()=>{window.focus();location.hash='timer';note.close()}
+}catch{$('notice').textContent='System alerts unavailable. In-page alerts are active.'}
 }
 }
 function notifyLabel(){
 let permission=window.Notification?.permission
 $('notify').textContent=state.alerts&&permission==='granted'?'Disable':'Enable'
-$('notice').textContent=!permission?'Desktop alerts unavailable here. In-page alerts are on.':permission==='denied'?'Allow notifications in browser settings or try localhost.':'Keep this tab open for timer alerts.'
+$('notice').textContent=!permission?'On iPhone, install and open the app from your Home Screen to enable alerts.':permission==='denied'?'Allow notifications in browser or device settings.':'Keep the app open. If your device suspends it, alerts may arrive on resume.'
 $('notify').disabled=!permission||permission==='denied'
 }
 notifyLabel()
@@ -644,6 +664,7 @@ volume.oninput=()=>{player.muted=false;state.volume=player.volume=volume.value/1
 $('mute').onclick=()=>{if(!player.volume){volume.value=55;volume.oninput()}else player.muted=!player.muted;syncVolume()}
 syncVolume()
 function syncTrack(){
+ updateSession()
  $('quick').textContent=player.paused?'▶':'Ⅱ'
  $('quick').setAttribute('aria-label',player.paused?'Play music':'Pause music')
  $('lofi').textContent=(tunes.selectedIndex<3&&!player.paused?'Ⅱ Pause ':'▶ Play ')+library[state.tune??0]
@@ -651,7 +672,10 @@ function syncTrack(){
 }
 let spare=new Audio(),fade=null,bag=[],bus,mainGain,nextGain
 state.repeat??=1
+const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 function prepare(){
+ if(appleMobile)return
  if(bus||!window.AudioContext)return
  bus=new AudioContext()
  function link(el){
@@ -752,6 +776,7 @@ const seek=$('seek')
 let scrubbing=false
 function stamp(v){return Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')}
 function position(){
+ if(state.end && Date.now()>=state.end)tick()
  const duration=Number.isFinite(player.duration)?player.duration:0
  seek.disabled=!duration
  seek.max=duration||1
@@ -772,7 +797,7 @@ player.after(spare);spare.hidden=true
 for(let el of [player,spare]){
  el.onvolumechange=()=>{if(el===player){spare.volume=player.volume;spare.muted=player.muted;syncVolume()}}
  el.onseeking=()=>{if(el===player&&fade)cancelFade()}
- el.onloadedmetadata=()=>{if(el===player)position()};el.ontimeupdate=()=>{if(el===player)checkFade()}
+ el.onloadedmetadata=()=>{if(el===player)position()};el.ontimeupdate=()=>{if(el===player){if(state.end)tick();checkFade()}}
  el.onended=()=>{
   if(el!==player)return
   if(fade){finishFade();if(player.paused)playCurrent();return}
@@ -798,6 +823,41 @@ function unlock(){
 document.addEventListener('click',unlock,true)
 document.addEventListener('keydown',unlock,true)
 
+function updateSession(){
+ const ms=navigator.mediaSession
+ if(!ms)return
+ try{
+  const title=tunes.options[tunes.selectedIndex].text
+  if(ms.metadata?.title!==title)ms.metadata=new MediaMetadata({
+   title,artist:'Pomodoro Timer',artwork:[192,512].map(n=>({src:new URL('icon-'+n+'.png',location.href).href,sizes:n+'x'+n,type:'image/png'}))
+  })
+  ms.playbackState=player.paused?'paused':'playing'
+ }catch{}
+}
+if(navigator.mediaSession){
+ const controls={
+  play:()=>{unlock();playCurrent()},
+  pause:()=>player.pause(),
+  stop:()=>{player.pause();player.currentTime=0},
+  nexttrack:()=>$('nextTrack').click(),
+  previoustrack:()=>$('previous').click(),
+  seekto:detail=>{if(Number.isFinite(player.duration))player.currentTime=Math.min(player.duration,Math.max(0,detail.seekTime))}
+ }
+ for(const [action,handler] of Object.entries(controls)){
+  try{navigator.mediaSession.setActionHandler(action,handler)}catch{}
+ }
+}
+function restoreSession(){
+ tick()
+ if(!document.hidden&&!player.paused)unlock()
+ updateSession()
+}
+window.addEventListener('pageshow',restoreSession)
+window.addEventListener('focus',restoreSession)
+document.addEventListener('resume',restoreSession)
+navigator.serviceWorker?.addEventListener('message',event=>{
+ if(event.data==='open-timer'){location.hash='timer';restoreSession()}
+})
 let pendingMusic=true
 function startMusic(event){
  if(!pendingMusic)return
@@ -816,7 +876,7 @@ switchTrack(state.tune??0,false);initBag();prepare();unlock()
 document.addEventListener('click',startMusic,true)
 document.addEventListener('keydown',startMusic,true)
 startMusic()
-tasks();tick();draw();showStats();setInterval(tick,200);document.addEventListener('visibilitychange',tick)
+tasks();tick();draw();showStats();setInterval(tick,200);document.addEventListener('visibilitychange',restoreSession)
 const deck=document.querySelector('.deck'),space=$('dockSpace')
 const fold=$('fold')
 let compact=false

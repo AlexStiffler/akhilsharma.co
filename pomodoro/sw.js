@@ -1,5 +1,5 @@
 const prefix = 'akhil-pomodoro-'
-const cacheName = prefix + 'v1'
+const cacheName = prefix + 'v2'
 const base = self.registration.scope
 const assets = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','OFL.txt']
   .map(path => new URL(path, base).href)
@@ -40,6 +40,20 @@ self.addEventListener('fetch', event => {
     } catch (error) {
       if (cached) return cached
       throw error
+    }
+  })())
+})
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close()
+  event.waitUntil((async () => {
+    const pages = await self.clients.matchAll({type:'window',includeUncontrolled:true})
+    const page = pages.find(client => client.url.startsWith(base))
+    if (page) {
+      await page.focus()
+      page.postMessage('open-timer')
+    } else {
+      await self.clients.openWindow(base + '#timer')
     }
   })())
 })
