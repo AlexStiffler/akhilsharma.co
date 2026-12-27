@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>Orkut's Password Challenge</title>
+<style>
+:root{font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#1f2530;background:#edf1f7;--accent:#354f9f;--muted:#4c5667;--pass:#216246}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 3rem,1040px);margin:max(2rem,calc(50svh - 234px)) auto 3rem}
+#password-challenge-app .card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;min-height:422px;background:#fff;border-radius:28px;padding:36px;gap:48px;color:inherit}
+.intro{min-width:0}
+.brand{display:flex;align-items:center;min-height:32px}.brand-logo{display:block;object-fit:contain}
+h1{font-size:clamp(2rem,3vw,2.75rem);font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:40px 0 12px}p{margin:0;color:var(--muted)}form{display:flex;flex-direction:column;min-width:0;min-height:270px;margin-top:80px}
+.rules{margin-top:1.1rem}
+#continue:disabled{background:#e3e9f3;color:#526179;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.actions{margin-top:auto}
+.rules-head,.actions{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.rules-head h2{font-size:.9rem;margin:0}.rules-head span{font-size:.8rem;color:var(--muted)}
+ol{display:grid;gap:.4rem;list-style:none;padding:0;margin:.55rem 0 1.2rem}
+li{display:flex;gap:.6rem;align-items:baseline;padding:.55rem .65rem;background:#f3f6fb;border-radius:7px;color:#414c60;font-size:.88rem}li.passed{color:var(--pass);background:#eff8f2}.status{font-weight:750;flex:none;width:1em}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#result:not(:empty){margin-top:.75rem;color:var(--pass);font-weight:650}
+@media(max-width:700px){main{width:calc(100% - 2rem);margin:1.5rem auto 2rem}#password-challenge-app .card{grid-template-columns:1fr;min-height:0;gap:1.5rem;padding:1.5rem}form{min-height:0;margin:0}h1{margin-top:1rem}}
+</style>
+<style>
+footer a.pizza-link,footer a.pizza-link:hover{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:30px;background:#354f9f;color:#ffffff;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;text-decoration:none;transition:filter .15s}
+footer a.pizza-link:hover{filter:brightness(1.1);text-decoration:underline;text-underline-offset:3px}
+footer a.pizza-link:focus-visible{outline:2px solid #354f9f;outline-offset:3px}
+footer{text-align:center;padding-bottom:2rem}main{margin-bottom:1.25rem}
+</style>
+</head>
+<body>
+<main id="password-challenge-app"></main>
+<footer><a class="pizza-link" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza <span aria-hidden="true">↗</span></a></footer>
+<script src="./password-challenge.js"></script>
+<script type="module">
+const base = value => value.split("~")[0];
+const stamp = value => (base(value).match(/[a-z]/gi) ?? []).length % 10;
+const tokens = value => base(value).split("/");
+const mirror = value => {
+  const firstWord = base(value).match(/[a-z]+/i)?.[0] ?? "";
+  return [...firstWord.slice(-2)].reverse().join("");
+};
+const rules = [
+  ["Use at least eight characters before any ~.", value => Array.from(base(value)).length >= 8],
+  ["Include uppercase and lowercase letters.", value => /[A-Z]/.test(base(value)) && /[a-z]/.test(base(value))],
+  ["The fire marshal allows exactly one exclamation mark.", value => (base(value).match(/!/g) ?? []).length === 1],
+  ["Your table is number 24. Put 24 somewhere in the password.", value => base(value).includes("24")],
+  ["The table only seats eight. Make the digits before any ~ add up to 8, including the table number.", value => (base(value).match(/[0-9]/g) ?? []).reduce((sum, digit) => sum + Number(digit), 0) === 8],
+  ["The restaurant has moved into space. Start the password with Orbit.", value => base(value).startsWith("Orbit")],
+  ["Two ducks have joined your reservation. Add two lowercase duck entries, each in its own slash-separated section.", value => tokens(value).filter(token => token === "duck").length === 2],
+  ["The ducks refuse to sit apart. Seat them in consecutive sections so they read duck/duck.", value => tokens(value).some((token, index, sections) => token === "duck" && sections[index + 1] === "duck")],
+  ["The ducks owe paperwork tax. Add TAX as its own slash-separated section.", value => tokens(value).includes("TAX")],
+  ["The printer has run out of E. Remove every E and e.", value => !/e/i.test(value)],
+  [value => "The clerk reads backward. Reverse the last two letters of your first word and put them in their own slash-separated section. Current reading: " + (mirror(value) || "—") + ".", value => mirror(value).length === 2 && tokens(value).slice(1).includes(mirror(value))],
+  [value => "Stamp the paperwork. End with ~ and the last digit of the number of letters before it. Current stamp: ~" + stamp(value) + ".", value => value === base(value) + "~" + stamp(value)]
+];
+
+const byId = id => document.getElementById(id);
+const input = byId("password");
+const list = byId("rules");
+const next = byId("continue");
+const show = byId("show");
+const rows = [];
+let revealed = 1;
+let finished = false;
+
+function addRow() {
+  const item = document.createElement("li");
+  const mark = document.createElement("span");
+  mark.className = "status";
+  mark.setAttribute("aria-hidden", "true");
+  const status = document.createElement("span");
+  status.className = "sr-only";
+  const instruction = document.createElement("span");
+  item.append(mark, status, instruction);
+  list.append(item);
+  rows.push({item, mark, status, instruction});
+}
+
+function render() {
+  const value = input.value;
+  const passed = rules.map(([, test]) => test(value));
+  while (revealed < rules.length && passed.slice(0, revealed).every(Boolean)) revealed++;
+  while (rows.length < revealed) addRow();
+
+  rows.forEach(({item, mark, status, instruction}, index) => {
+    const [rule] = rules[index];
+    item.classList.toggle("passed", passed[index]);
+    mark.textContent = passed[index] ? "✓" : "○";
+    status.textContent = passed[index] ? "Passed. " : "Pending. ";
+    instruction.textContent = typeof rule === "function" ? rule(value) : rule;
+  });
+
+  const cleared = passed.slice(0, revealed).filter(Boolean).length;
+  const summary = cleared + " of " + revealed + " passed";
+  const progress = byId("progress");
+  if (progress.textContent !== summary) progress.textContent = summary;
+  next.disabled = finished || cleared !== rules.length;
+}
+
+function setVisibility(visible) {
+  input.type = visible ? "text" : "password";
+  show.textContent = visible ? "Hide" : "Show";
+  show.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+}
+
+input.addEventListener("input", render);
+show.addEventListener("click", () => setVisibility(input.type === "password"));
+byId("editor").addEventListener("submit", event => {
+  event.preventDefault();
+  render();
+  if (next.disabled) return;
+  finished = true;
+  input.readOnly = true;
+  setVisibility(false);
+  byId("result").textContent = "Reservation confirmed. You passed all " + rules.length + " rules.";
+  render();
+  byId("reset").focus();
+});
+byId("reset").addEventListener("click", () => {
+  revealed = 1;
+  finished = false;
+  list.replaceChildren();
+  rows.length = 0;
+  input.value = "";
+  input.readOnly = false;
+  setVisibility(false);
+  byId("result").textContent = "";
+  render();
+  input.focus();
+});
+render();
+</script>
+</body>
+</html>

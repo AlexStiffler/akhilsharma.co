@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#dfff58">
+  <meta name="description" content="How tall can a website get? Visit The Internet’s Tallest Wall and add 80 pixels to a live wall that grows with every visit.">
+  <link rel="canonical" href="https://the-longest-website-visit-wall.alkalipig32.chatgpt.site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Internet’s Tallest Wall">
+  <meta property="og:description" content="How tall can a website get? Your visit adds 80 pixels to a wall that never stops growing.">
+  <meta property="og:url" content="https://the-longest-website-visit-wall.alkalipig32.chatgpt.site/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>The Internet’s Tallest Wall | A Website That Grows With Every Visit</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./style.css?v=visitor-counts">
+  <script src="./client.js?v=visitor-counts" type="module"></script>
+  <meta name="wall-api" content="https://the-longest-website-visit-wall.alkalipig32.chatgpt.site">
+<style>
+footer a.pizza-link,footer a.pizza-link:hover{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:6px;background:#6236c7;color:#ffffff;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;text-decoration:none;transition:filter .15s}
+footer a.pizza-link:hover{filter:brightness(1.1);text-decoration:underline;text-underline-offset:3px}
+footer a.pizza-link:focus-visible{outline:2px solid #6236c7;outline-offset:3px}
+.footer{align-items:center}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">↕</span> THE INTERNET’S TALLEST WALL</a>
+      <button class="share" id="share" type="button">Copy link <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="label"><span class="dot"></span> A LIVING INTERNET MONUMENT</p>
+          <h1 id="title">The Internet’s<br>Tallest Wall<span>.</span></h1>
+          <p class="intro">Every time someone opens this page, the wall grows by one row. You just added to it.</p>
+          <a class="button" href="#wall">Explore the wall <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="instrument" aria-label="Current wall measurements">
+          <div class="instrument-top"><span>WALL MEASUREMENT</span><span id="live"><i></i> CONNECTING</span></div>
+          <div class="shaft">
+            <span class="axis" aria-hidden="true"></span>
+            <div class="readout"><strong id="height">—</strong><span>PX ADDED · 80 PX / VISIT</span></div>
+          </div>
+          <div class="instrument-bottom">
+            <span><b id="count">—</b> TOTAL VISITS</span>
+            <span><b id="agent-count">—</b> AI AGENTS</span>
+            <span><b id="human-count">—</b> HUMANS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap wall" id="wall" aria-labelledby="wall-title">
+      <div class="wall-head">
+        <div><p class="label"><span class="dot"></span> THE VISITOR LOG</p><h2 id="wall-title">The wall</h2></div>
+        <button id="first" class="secondary" type="button" disabled>Jump to first visit <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="privacy">Each row shows the time of arrival and an estimated visitor type. Full IP addresses are never stored.</p>
+      <div class="columns"><span>VISIT</span><span>ARRIVAL / UTC</span><span>VISITOR TYPE</span></div>
+      <p class="notice" id="notice" role="status">Connecting to the wall…</p>
+      <button type="button" class="secondary" id="retry" hidden>Retry connection</button>
+      <div id="rows" aria-label="Visitor log"></div>
+      <div class="floor"><span>↳ GROUND LEVEL</span><a href="#top">Back to top ↑</a></div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>THE INTERNET’S TALLEST WALL</span>
+    <a href="https://akhilsharma.co/">akhilsharma.co ↗</a>
+    <a class="pizza-link" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza <span aria-hidden="true">↗</span></a>
+    <span id="your-visit"></span>
+  </footer>
+  <button id="latest" type="button" hidden></button>
+  <span id="share-status" class="sr-only" role="status"></span>
+</body>
+</html>

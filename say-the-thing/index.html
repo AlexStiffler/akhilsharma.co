@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171717" />
+    <meta name="description" content="That innocent little “Hey!” can leave a whole chat hanging. Send the question with your hello, skip the awkward pause, and let people reply when they’re free." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>The Tiny “Hey!” That Stalls Your Chat — Skip Hello</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+footer a.pizza-link,footer a.pizza-link:hover{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:9px;background:#b7b8e5;color:#202020;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;text-decoration:none;transition:filter .15s}
+footer a.pizza-link:hover{filter:brightness(1.1);text-decoration:underline;text-underline-offset:3px}
+footer a.pizza-link:focus-visible{outline:2px solid #b7b8e5;outline-offset:3px}
+footer:last-of-type .pizza-link{align-self:flex-start}@media(min-width:640px){main>footer{flex-wrap:wrap}main>footer .pizza-link{align-self:center}}
+</style>
+</head>
+  <body class="min-h-screen bg-[#171717] font-sans text-[#f5f5f5] antialiased selection:bg-[#6264a7] selection:text-white">
+    <main class="mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-5 py-5 sm:px-8 lg:px-12">
+      <nav class="flex items-center justify-between border-b border-white/10 pb-5" aria-label="Main navigation">
+        <a href="#top" class="flex items-center gap-3 font-semibold tracking-tight" aria-label="Skip Hello home">
+          <span class="grid h-9 w-9 place-items-center rounded-xl border border-[#8b8cc7]/50 bg-[#6264a7]/15 text-[#b7b8e5]">
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M5 6.75A2.75 2.75 0 0 1 7.75 4h8.5A2.75 2.75 0 0 1 19 6.75v6.5A2.75 2.75 0 0 1 16.25 16H11l-4.5 4v-4.2A2.74 2.74 0 0 1 5 13.25v-6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9h6M9 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span>Skip <span class="text-[#aeb0e1]">Hello</span></span>
+        </a>
+        <a href="#why" class="hidden items-center gap-2 text-sm font-medium text-[#a6a6a6] transition hover:text-white sm:flex"><svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 text-[#b7b8e5]" aria-hidden="true"><path d="M8 16 16 8M8.5 8H16v7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A tiny note on async communication</a>
+        <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#c7c7c7]">A friendly reminder<span class="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-[#8b8cc7]"></span></span>
+      </nav>
+
+      <section id="top" class="grid flex-1 items-center gap-12 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-16">
+        <div class="relative z-10 max-w-2xl">
+          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#6264a7]/40 bg-[#6264a7]/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#c1c2ed]"><svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 text-[#b7b8e5]" aria-hidden="true"><path d="M5 6.75A2.75 2.75 0 0 1 7.75 4h8.5A2.75 2.75 0 0 1 19 6.75v6.5A2.75 2.75 0 0 1 16.25 16H11l-4.5 4v-4.2A2.74 2.74 0 0 1 5 13.25v-6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9h6M9 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Make async feel human</p>
+          <h1 class="max-w-[760px] text-[3.6rem] font-semibold leading-[0.96] tracking-[-0.075em] sm:text-7xl lg:text-[6.25rem]">The tiny <span class="text-[#aeb0e1]">“Hey!”</span> that stalls your chat.</h1>
+          <p class="mt-8 max-w-lg text-lg leading-8 text-[#b5b5b5] sm:text-xl">That innocent little ping can leave a whole chat hanging. Send the question with your hello, skip the awkward pause, and let people reply when they’re free.</p>
+          <a href="#why" class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#6264a7] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_8px_0_#34355c] transition hover:-translate-y-0.5 hover:bg-[#7476b8] hover:shadow-[0_10px_0_#34355c] focus:outline-none focus:ring-2 focus:ring-[#aeb0e1] focus:ring-offset-2 focus:ring-offset-[#171717]">Show me the difference <span aria-hidden="true">↓</span></a>
+          <div class="mt-9 flex items-center gap-3 text-sm text-[#a6a6a6]"><div class="flex -space-x-2" aria-hidden="true"><span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#171717] bg-[#59473f] text-xs">🙂</span><span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#171717] bg-[#46523b] text-xs">😊</span><span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#171717] bg-[#51435a] text-xs">👋</span></div><span>Clear is kind. So is considerate.</span></div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-[560px] lg:ml-auto">
+          <div class="absolute -right-3 top-7 z-0 h-[76%] w-[95%] rotate-[7deg] rounded-[2rem] border border-[#7778b4]/20 bg-[#37385f] shadow-[0_28px_70px_-35px_rgba(0,0,0,0.8)] sm:-right-5"></div>
+          <div class="absolute -left-3 bottom-8 z-0 h-[85%] w-[95%] -rotate-[5deg] rounded-[2rem] border border-white/10 bg-[#252525] shadow-xl sm:-left-5"></div>
+          <article class="relative z-10 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#242424] shadow-[0_35px_90px_-38px_rgba(0,0,0,0.9)]" aria-label="Example chat between Michael and Dwight showing a hello-only opener">
+            <header class="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 sm:px-6">
+              <div class="flex items-center gap-3"><div class="relative grid h-10 w-10 place-items-center rounded-full bg-[#514c59] text-lg">📎<span class="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#242424] bg-[#8b8cc7]"></span></div><div><p class="text-sm font-semibold">Dunder Mifflin · Sales</p><p class="text-xs text-[#a6a6a6]">Michael and Dwight · everyone’s busy</p></div></div>
+              <div class="flex gap-1.5" aria-hidden="true"><span class="h-2 w-2 rounded-full bg-[#616161]"></span><span class="h-2 w-2 rounded-full bg-[#616161]"></span><span class="h-2 w-2 rounded-full bg-[#616161]"></span></div>
+            </header>
+            <div class="space-y-5 px-5 py-6 sm:px-7 sm:py-7">
+              <div class="text-center"><span class="rounded-full bg-white/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#a6a6a6]">Today, 2:15 pm</span></div>
+              <div class="flex items-end gap-2.5"><svg viewBox="0 0 48 48" role="img" aria-label="Illustrated Michael Scott avatar" class="h-9 w-9 shrink-0 rounded-full ring-1 ring-white/10"><defs><linearGradient id="michael-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7b98d"/><stop offset="1" stop-color="#b4775f"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#michael-bg)"/><path d="M9 20c0-10 6-16 16-16 8 0 14 5 14 14v8H9z" fill="#382b2a"/><path d="M13 18c3-7 8-9 14-9 4 0 8 2 11 6-6-2-12-1-17 1-3 1-5 2-8 2" fill="#513a35"/><ellipse cx="24" cy="26" rx="12" ry="14" fill="#f2c7a2"/><path d="M18 25h3m8 0h3" stroke="#4b3833" stroke-width="2" stroke-linecap="round"/><path d="M21 32c2 2 5 2 7 0" fill="none" stroke="#9f574e" stroke-width="1.7" stroke-linecap="round"/><path d="M14 45c1-7 5-10 10-10s9 3 10 10" fill="#353448"/><path d="m21 36 3 4 3-4" fill="#f5eee6"/><path d="m22 40 2 2 2-2-2-3z" fill="#9c4145"/></svg><div><p class="mb-1 ml-1 text-[10px] font-medium text-[#a6a6a6]">Michael</p><div class="rounded-2xl rounded-bl-md bg-[#3a3a3a] px-4 py-3 text-sm text-[#f5f5f5]">Hey!</div></div><span class="mb-1 text-[10px] text-[#858585]">2:15</span></div>
+              <div class="flex items-end justify-end gap-2.5"><span class="mb-1 text-[10px] text-[#858585]">2:19</span><div class="max-w-[88%]"><p class="mb-1 mr-1 text-right text-[10px] font-medium text-[#a6a6a6]">Dwight</p><div class="rounded-2xl rounded-br-md bg-[#6264a7]/30 px-4 py-3 text-sm text-[#e6e6f7]">…?</div></div><svg viewBox="0 0 48 48" role="img" aria-label="Illustrated Dwight Schrute avatar" class="h-9 w-9 shrink-0 rounded-full ring-1 ring-white/10"><defs><linearGradient id="dwight-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4b169"/><stop offset="1" stop-color="#8d7748"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#dwight-bg)"/><path d="M10 20c0-10 5-16 14-16 9 0 14 6 14 16v5H10z" fill="#62472d"/><path d="M12 18c2-6 5-10 11-11 6 0 10 4 13 10-5-2-8-5-11-7-3 4-7 7-13 8" fill="#795735"/><ellipse cx="24" cy="26" rx="12" ry="14" fill="#ecc49a"/><circle cx="19" cy="25" r="4" fill="none" stroke="#4c4033" stroke-width="1.7"/><circle cx="29" cy="25" r="4" fill="none" stroke="#4c4033" stroke-width="1.7"/><path d="M23 25h2m-8-2h4m7 0h4" stroke="#4c4033" stroke-width="1.5" stroke-linecap="round"/><path d="M21 33c2 1 4 1 6 0" fill="none" stroke="#8c4b42" stroke-width="1.6" stroke-linecap="round"/><path d="M14 45c1-7 5-10 10-10s9 3 10 10" fill="#b4a462"/><path d="m21 36 3 4 3-4" fill="#eee7d7"/><path d="m22 40 2 2 2-2-2-3z" fill="#654438"/></svg></div>
+              <div class="rounded-xl border border-[#806553]/40 bg-[#3b302a] px-4 py-3.5"><p class="flex items-center gap-2 text-[11px] font-semibold text-[#e2b294]"><span class="grid h-5 w-5 place-items-center rounded-full bg-[#553c31]">!</span> A tiny pause in the conversation</p><div class="ml-2.5 mt-2 h-5 border-l border-dashed border-[#806553]"></div><p class="pl-5 text-[11px] leading-5 text-[#c0a594]">Now Dwight has to come back before Michael can ask.</p></div>
+              <div class="flex items-center justify-between rounded-xl border border-white/10 bg-[#292929] px-4 py-3"><span class="text-sm text-[#858585]">Write a message…</span><span class="grid h-8 w-8 place-items-center rounded-lg bg-[#3a3a3a] text-[#b7b8e5]" aria-hidden="true">↗</span></div>
+            </div>
+            <footer class="flex items-center justify-between border-t border-white/[0.08] bg-[#202020] px-5 py-3.5 text-[10px] text-[#a6a6a6] sm:px-7"><span>Small message. Big wait.</span><span class="font-medium text-[#b7b8e5]">The hello trap <span aria-hidden="true">↗</span></span></footer>
+          </article>
+          <div class="absolute -bottom-6 -right-2 z-20 rounded-2xl border border-white/10 bg-[#2b2b2b] px-4 py-3 shadow-[0_14px_35px_-20px_rgba(0,0,0,0.9)] sm:-right-8"><p class="flex items-center gap-2 text-xs font-semibold"><span class="grid h-6 w-6 place-items-center rounded-lg bg-[#6264a7]/25 text-[#c1c2ed]"><svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v4.8l3 1.8M18.2 5.8l1.6-1.6M18.4 4.2h1.4v1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Let them answer while you’re away.</p></div>
+        </div>
+      </section>
+
+      <section id="why" class="grid gap-10 border-t border-white/10 py-12 md:grid-cols-[0.75fr_1.25fr] md:items-start lg:py-16">
+        <div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7b8e5]">Same kindness, less waiting</p><h2 class="mt-3 max-w-sm text-3xl font-semibold tracking-[-0.055em] sm:text-4xl">A better first message changes everything.</h2><p class="mt-4 max-w-sm leading-7 text-[#b5b5b5]">Chat isn’t a phone call. Your question can sit there ready to answer, even if your teammate’s in the middle of something.</p></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="rounded-3xl border border-white/10 bg-[#242424] p-5 sm:p-6"><div class="mb-5 flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#e2b294]">The slow way</span><span class="grid h-9 w-9 place-items-center rounded-xl bg-[#49372e] text-[#e2b294]">↗</span></div><div class="space-y-2"><p class="w-fit rounded-xl rounded-bl-sm bg-[#3a3a3a] px-3.5 py-2.5 text-sm text-[#d2d2d2]">Hi!</p><p class="ml-7 w-fit rounded-xl rounded-br-sm bg-[#49372e] px-3.5 py-2.5 text-sm text-[#e2b294]">…yes?</p><p class="w-fit rounded-xl rounded-bl-sm bg-[#3a3a3a] px-3.5 py-2.5 text-sm text-[#d2d2d2]">Could you send the latest deck?</p></div><p class="mt-5 text-xs text-[#a6a6a6]">Three pings. One question.</p></article>
+          <article class="rounded-3xl border border-[#6264a7]/40 bg-[#29293d] p-5 sm:p-6"><div class="mb-5 flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#c1c2ed]">The thoughtful way</span><span class="grid h-9 w-9 place-items-center rounded-xl bg-[#6264a7]/30 text-[#c1c2ed]">✓</span></div><div class="space-y-2"><p class="w-fit max-w-full rounded-xl rounded-bl-sm bg-[#38384d] px-3.5 py-2.5 text-sm leading-6 text-[#e4e4f3]">Hey! Could you send the latest deck when you get a chance? 🙂</p><p class="ml-7 w-fit rounded-xl rounded-br-sm bg-[#6264a7]/50 px-3.5 py-2.5 text-sm text-white">Sure thing!</p></div><p class="mt-5 text-xs text-[#b7b8e5]">One message. Whenever works.</p></article>
+        </div>
+      </section>
+
+      <section id="revolution" class="mb-10 overflow-hidden rounded-[2rem] border border-[#6264a7]/35 bg-[#222238] px-6 py-10 text-center shadow-[0_24px_70px_-35px_rgba(0,0,0,0.8)] sm:px-10 sm:py-14">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#b7b8e5]">A better way to chat starts with us</p>
+        <h2 class="text-3xl font-semibold tracking-[-0.055em] sm:text-5xl">Are you in for the revolution?</h2>
+        <p class="mx-auto mt-4 max-w-lg text-sm leading-6 text-[#b5b5c8] sm:text-base">One thoughtful first message can make everyone’s day a little easier. Count yourself in?</p>
+        <div class="relative mx-auto mt-7 flex h-24 max-w-sm items-center justify-center gap-4" id="revolution-actions">
+          <button id="yes-button" type="button" class="rounded-full bg-[#6264a7] px-7 py-3 text-sm font-semibold text-white shadow-[0_5px_0_#34355c] transition hover:-translate-y-0.5 hover:bg-[#7476b8] focus:outline-none focus:ring-2 focus:ring-[#c1c2ed] focus:ring-offset-2 focus:ring-offset-[#222238]">Yes, I’m in!</button>
+          <button id="no-button" type="button" class="rounded-full border border-white/15 bg-[#2d2d3b] px-7 py-3 text-sm font-semibold text-[#d4d4dc] transition duration-200 hover:border-[#b7b8e5]/50 hover:text-white focus:outline-none focus:ring-2 focus:ring-[#b7b8e5]">No</button>
+        </div>
+        <p id="revolution-response" class="min-h-6 text-sm font-medium text-[#c1c2ed]" aria-live="polite"></p>
+      </section>
+
+      <footer class="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-[#a6a6a6] sm:flex-row sm:items-center sm:justify-between"><span class="inline-flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 text-[#b7b8e5]" aria-hidden="true"><path d="M12 3.75v3M12 17.25v3M3.75 12h3M17.25 12h3M6.16 6.16l2.12 2.12m7.44 7.44 2.12 2.12m0-11.68-2.12 2.12m-7.44 7.44-2.12 2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3.25" stroke="currentColor" stroke-width="1.5"/></svg>Good chat is thoughtful chat.</span><a class="transition hover:text-white" href="https://akhilsharma.co/" target="_blank" rel="noreferrer">akhilsharma.co <span aria-hidden="true">↗</span></a><a class="pizza-link" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza <span aria-hidden="true">↗</span></a></footer>
+    </main>
+    <script>
+      const noButton = document.getElementById('no-button');
+      const yesButton = document.getElementById('yes-button');
+      const response = document.getElementById('revolution-response');
+      const noMoves = [
+        ['-translate-x-12', 'translate-y-5'],
+        ['translate-x-12', '-translate-y-5'],
+        ['-translate-x-8', '-translate-y-5'],
+        ['translate-x-8', 'translate-y-5'],
+        ['translate-x-0', '-translate-y-6']
+      ];
+      let moveIndex = 0;
+
+      function dodgeNoButton(event) {
+        if (event) event.preventDefault();
+        noButton.classList.remove(...noMoves.flat());
+        noButton.classList.add(...noMoves[moveIndex % noMoves.length]);
+        moveIndex += 1;
+      }
+
+      function launchConfetti() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const colors = ['bg-[#6264a7]', 'bg-[#b7b8e5]', 'bg-[#c1c2ed]', 'bg-white'];
+        const origin = yesButton.getBoundingClientRect();
+        const originX = origin.left + origin.width / 2;
+        const originY = origin.top + origin.height / 2;
+
+        for (let index = 0; index < 72; index += 1) {
+          const piece = document.createElement('span');
+          piece.className = `pointer-events-none fixed left-0 top-0 z-50 h-2 w-2 rounded-sm ${colors[index % colors.length]}`;
+          piece.setAttribute('aria-hidden', 'true');
+          piece.style.left = `${originX}px`;
+          piece.style.top = `${originY}px`;
+          document.body.appendChild(piece);
+
+          const driftX = (Math.random() - 0.5) * window.innerWidth * 0.9;
+          const fallY = -(180 + Math.random() * window.innerHeight * 0.7);
+          const spin = 360 + Math.random() * 900;
+          const animation = piece.animate(
+            [
+              { transform: 'translate(0, 0) rotate(0deg) scale(0.6)', opacity: 1 },
+              { transform: `translate(${driftX}px, ${fallY}px) rotate(${spin}deg) scale(1)`, opacity: 0 }
+            ],
+            { duration: 1200 + Math.random() * 900, easing: 'cubic-bezier(.12,.72,.3,1)', fill: 'forwards' }
+          );
+          animation.onfinish = () => piece.remove();
+        }
+      }
+
+      noButton.addEventListener('pointerenter', dodgeNoButton);
+      noButton.addEventListener('click', dodgeNoButton);
+      noButton.addEventListener('focus', dodgeNoButton);
+      yesButton.addEventListener('click', () => {
+        launchConfetti();
+        response.textContent = 'You’re a chat legend! The revolution is lucky to have you! :)';
+      });
+    </script>
+  </body>
+</html>
+
+
+
+
+
