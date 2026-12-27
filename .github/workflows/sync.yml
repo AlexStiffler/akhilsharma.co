@@ -1,0 +1,82 @@
+name: Sync portfolio app
+on:
+  workflow_call:
+    secrets:
+      PORTFOLIO_DEPLOY_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        if: github.event.repository.name == 'bolo-bhai'
+        with:
+          node-version: 22
+      - name: Package public files
+        env:
+          APP: ${{ github.event.repository.name }}
+        run: |
+          mkdir "$RUNNER_TEMP/public"
+          case "$APP" in
+            bolo-bhai)
+              cd site
+              npm ci
+              node build.mjs --static
+              cp -R dist/public/. "$RUNNER_TEMP/public/"
+              ;;
+            pomodoro|still|password-challenge|say-the-thing)
+              rsync -r --exclude='.*' --exclude='/_push/' --exclude='/android-launcher/' \
+                --exclude='/compose-theme/' --exclude='*.md' --exclude='*.jsx' \
+                --exclude='package*.json' ./ "$RUNNER_TEMP/public/"
+              ;;
+            *) exit 1 ;;
+          esac
+          test -s "$RUNNER_TEMP/public/index.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public
+          path: ${{ runner.temp }}/public/
+          retention-days: 1
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: public
+          path: public
+      - uses: actions/checkout@v6
+        with:
+          repository: AlexStiffler/akhilsharma.co
+          ref: main
+          path: portfolio
+          ssh-key: ${{ secrets.PORTFOLIO_DEPLOY_KEY }}
+      - name: Update only this app on the latest portfolio branch
+        working-directory: portfolio
+        env:
+          APP: ${{ github.event.repository.name }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in {1..6}; do
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+            latest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main | cut -f1)
+            test -n "$latest"
+            if [[ "$latest" != "$GITHUB_SHA" ]]; then echo "Superseded by $latest"; exit 0; fi
+            rsync -r --checksum --delete ../public/ "$APP/"
+            git add -A -- "$APP"
+            if git diff --cached --quiet; then echo "Already current"; exit 0; fi
+            git commit -m "Sync $APP from $GITHUB_REPOSITORY@$GITHUB_SHA"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
