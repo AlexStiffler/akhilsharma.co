@@ -1,5 +1,5 @@
 const prefix = 'akhil-pomodoro-'
-const cacheName = prefix + 'v2'
+const cacheName = prefix + 'v3'
 const base = self.registration.scope
 const assets = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','OFL.txt']
   .map(path => new URL(path, base).href)
@@ -56,4 +56,31 @@ self.addEventListener('notificationclick', event => {
       await self.clients.openWindow(base + '#timer')
     }
   })())
+})
+
+let pending = Promise.resolve()
+function sessionNotice(deadline,body){
+  if(!Number.isSafeInteger(deadline)||!body)return Promise.resolve()
+  pending=pending.catch(()=>{}).then(async()=>{
+    const cache=await caches.open(cacheName)
+    const key=base+'last-session-notice'
+    const last=await cache.match(key)
+    if(last&&Number(await last.text())===deadline)return
+    await self.registration.showNotification('Pomodoro Timer',{
+      tag:'pomodoro-end-'+deadline,body,icon:base+'icon-192.png',timestamp:deadline
+    })
+    await cache.put(key,new Response(String(deadline)))
+  })
+  return pending
+}
+self.addEventListener('push',event=>{
+  const data=event.data?.json()
+  if(data)event.waitUntil(sessionNotice(data.deadline,data.mode===0?
+    'Focus complete. Time for a break.':'Break finished. Ready to focus?'))
+})
+self.addEventListener('message',event=>{
+  const data=event.data
+  if(event.source?.url.startsWith(base)&&data?.type==='session-end'){
+    event.waitUntil(sessionNotice(data.deadline,data.text))
+  }
 })

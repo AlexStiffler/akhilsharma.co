@@ -148,7 +148,7 @@ section:not(#timer) .down,footer{bottom:var(--dock-gap)}
 <div id="chart"></div><p id="summary"></p><a class="solid pill" href="#timer">Back to timer ↑</a></article>
 <footer><a class="coffee" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza ↗</a></footer></section></main>
 
-<div role="status" hidden id="toast"></div><dialog id="skyDialog"><h2>Local sky</h2><p id="weatherStatus" role="status">Using device time with estimated sunrise at 6 am and sunset at 6 pm.</p><p>Allow location to match the sky to your sunrise, sunset and weather. Rounded coordinates (one decimal place) go to Open-Meteo. This browser remembers your choice.</p><div class="row"><button class="solid" id="enableSky">Use my location</button><button onclick="this.closest('dialog').close()">Close</button></div><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo ↗</a></dialog><dialog id="panel"><h2>Timer settings</h2><p>Set intervals in minutes.</p><label>Focus<input type="number"></label><label>Short break<input type="number"></label><label>Long break<input type="number"></label><label>End sound<input type="checkbox" id="sound"></label><label>Time’s up sound<select id="alarm"><option>Chime</option><option>Afterglow · 12s</option></select></label><label>Session alerts<button id="notify">Enable</button></label><small id="notice"></small><p>Changing the current duration resets the timer.</p><div class="row"><button onclick="panel.close()">Cancel</button><button class="solid" id="save">Save</button></div>
+<div role="status" hidden id="toast"></div><dialog id="skyDialog"><h2>Local sky</h2><p id="weatherStatus" role="status">Using device time with estimated sunrise at 6 am and sunset at 6 pm.</p><p>Allow location to match the sky to your sunrise, sunset and weather. Rounded coordinates (one decimal place) go to Open-Meteo. This browser remembers your choice.</p><div class="row"><button class="solid" id="enableSky">Use my location</button><button onclick="this.closest('dialog').close()">Close</button></div><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo ↗</a></dialog><dialog id="panel"><h2>Timer settings</h2><p>Set intervals in minutes.</p><label>Focus<input type="number"></label><label>Short break<input type="number"></label><label>Long break<input type="number"></label><label>End sound<input type="checkbox" id="sound"></label><label>Time’s up sound<select id="alarm"><option>Chime</option><option>Afterglow · 12s</option></select></label><label>Session alerts<button id="notify">Enable</button></label><small id="notice"></small><details style="margin-bottom:12px"><summary style="cursor:pointer">Closed-app notifications</summary><label style="margin:12px 0">Web Push<button id="closedAlerts" class="outline">Enable</button></label><small id="pushStatus" role="status"></small></details><p>Changing the current duration resets the timer.</p><div class="row"><button onclick="panel.close()">Cancel</button><button class="solid" id="save">Save</button></div>
 <details id="setup"><summary>Install &amp; offline use</summary>
 <p id="installHelp">Use your browser’s Install app or Add to Home Screen option. On iPhone or iPad, open in Safari and choose Share → Add to Home Screen.</p>
 <button class="solid" id="installApp" hidden>Install Pomodoro</button></details>
@@ -492,7 +492,7 @@ modes.forEach((el,i)=>el.setAttribute('aria-pressed',i===state.mode))
 $('start').innerHTML='<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="'+(state.end?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3l15 9-15 9z')+'"/></svg>'+(state.end?'Pause':n===state.mins[state.mode]*60?'Start':'Resume')
 $('cycle').innerHTML=Array.from({length:4},(_,i)=>'<i class="dot '+(i<state.round?'filled':'')+'"></i>').join('')+'<span>'+state.round+' of 4</span>'
 }
-function select(i){state.mode=i;state.left=state.mins[i]*60;state.end=0;persist();draw();showStats()}
+function select(i){const cancel=state.end>Date.now();state.mode=i;state.left=state.mins[i]*60;state.end=0;persist();draw();showStats();if(cancel)syncPush()}
 
 function armDeadline(){
  if(armedEnd===state.end)return
@@ -522,7 +522,7 @@ announce(message,deadline)
 }else if(n!==state.left){state.left=n;draw()}
 }
 modes.forEach((el,i)=>el.onclick=()=>{if(i!==state.mode){if(i===0&&state.round===4)state.round=0;select(i)}})
-$('start').onclick=()=>{ready();tick();state.end=state.end?0:Date.now()+state.left*1000;persist();draw()}
+$('start').onclick=()=>{ready();tick();state.end=state.end?0:Date.now()+state.left*1000;persist();draw();syncPush()}
 $('reset').onclick=()=>select(state.mode)
 $('skip').onclick=()=>{if(state.round===4)state.round=0;select(state.mode?0:1)}
 $('settings').onclick=()=>{inputs.forEach((el,i)=>{el.min=1;el.max=99;el.required=true;el.value=state.mins[i]});$('sound').checked=state.sound;$('alarm').selectedIndex=state.songAlarm?1:0;notifyLabel();$('panel').showModal()}
@@ -573,7 +573,11 @@ const options={body:text,tag:'pomodoro-end-'+deadline,icon:'./icon-192.png',time
 try{
  const registration=await navigator.serviceWorker?.getRegistration()
  if(registration?.active&&registration.showNotification){
-  await registration.showNotification('Pomodoro Timer',options)
+  if(state.closedAlerts&&registration.active.scriptURL.includes('sw.js')){
+ registration.active.postMessage({type:'session-end',deadline,text})
+ return
+}
+await registration.showNotification('Pomodoro Timer',options)
   return
  }
 }catch{}
@@ -594,10 +598,63 @@ $('notify').onclick=async()=>{
 try{
 if(state.alerts&&Notification.permission==='granted')state.alerts=false
 else state.alerts=(await Notification.requestPermission())==='granted'
-persist();notifyLabel()
+persist();notifyLabel();if(!state.alerts&&state.closedAlerts)disablePush();else pushUI()
 if(!state.alerts&&Notification.permission==='default')$('notice').textContent='Permission was not granted. In-page alerts are on.'
 }catch{$('notice').textContent='Try localhost or HTTPS for desktop notifications.'}
 }
+const pushConfig = { endpoint: "", publicKey: "" }
+const pushAvailable = Boolean(pushConfig.endpoint && pushConfig.publicKey &&
+  window.isSecureContext && "serviceWorker" in navigator && "PushManager" in window)
+let pushRevision=0
+const closedToggle=$('closedAlerts'), pushStatus=$('pushStatus')
+function pushUI(){
+ closedToggle.textContent=state.closedAlerts?'Disable':'Enable'
+ closedToggle.disabled=!pushAvailable || !state.alerts
+ if(!pushAvailable)pushStatus.textContent='Closed-app alerts are not active. Keep this app open for session alerts.'
+ else if(!state.alerts)pushStatus.textContent='Enable session alerts first.'
+ else if(!state.closedAlerts)pushStatus.textContent='Optional. Sends your browser push subscription, session type and end time to the timer service.'
+}
+async function syncPush(cancel=false){
+ if(!pushAvailable||(!state.closedAlerts&&!cancel))return
+ const revision=pushRevision=Math.max(Date.now(),pushRevision+1)
+ const deadline=cancel?0:state.end,mode=state.mode
+ pushStatus.textContent='Updating alert…'
+ try{
+  const reg=await navigator.serviceWorker.ready
+  const subscription=await reg.pushManager.getSubscription()
+  if(!subscription)throw Error()
+  if(revision!==pushRevision)return
+  const res=await fetch(pushConfig.endpoint,{method:'POST',keepalive:true,
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({subscription,deadline,mode,revision})})
+  if(!res.ok)throw Error()
+  if(revision===pushRevision)pushStatus.textContent=deadline?'Session alert scheduled.':'No session alert scheduled.'
+ }catch{
+  if(revision===pushRevision)pushStatus.textContent='Could not sync. An earlier alert may still arrive. Keep the app open.'
+ }
+}
+async function disablePush(){
+ state.closedAlerts=false;persist();pushUI()
+ if(!pushAvailable)return
+ await syncPush(true)
+ try{
+  const reg=await navigator.serviceWorker.ready
+  const sub=await reg.pushManager.getSubscription()
+  if(sub)await sub.unsubscribe()
+ }catch{}
+ pushUI()
+}
+closedToggle.onclick=async()=>{
+ if(state.closedAlerts)return disablePush()
+ try{
+  const reg=await navigator.serviceWorker.ready
+  await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushConfig.publicKey})
+  state.closedAlerts=true;persist();pushUI();syncPush()
+ }catch{pushStatus.textContent='Unable to subscribe. Check notification permissions.'}
+}
+pushUI()
+window.addEventListener('online',()=>{if(state.end>Date.now())syncPush()})
+
 let player=$('player'),fileURL,rainURL
 $('choose').onclick=()=>$('track').click()
 $('track').onchange=()=>{

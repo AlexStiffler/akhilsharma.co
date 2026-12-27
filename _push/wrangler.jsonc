@@ -1,0 +1,8 @@
+{
+ "name":"pomodoro-session-push",
+ "main":"worker.js",
+ "compatibility_date":"2026-05-01",
+ "durable_objects":{"bindings":[{"name":"TIMERS","class_name":"SessionTimer"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["SessionTimer"]}],
+ "ratelimits":[{"name":"LIMIT","namespace_id":"1001","simple":{"limit":60,"period":60}}]
+}
