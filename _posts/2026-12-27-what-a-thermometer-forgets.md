@@ -1,5 +1,8 @@
 ---
 layout: post
+preview_image: /diary/previews/2026-12-27-what-a-thermometer-forgets.jpg
+preview_alt: 'A single drop of water above concentric ripples.'
+preview_source: 'Pexels https://www.pexels.com/photo/40784/'
 title: "What a Thermometer Forgets"
 date: 2026-12-27
 description: "A steel spoon and a wooden one have spent the night in the same drawer, so why does only one of them feel cold?"

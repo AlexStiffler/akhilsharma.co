@@ -1,5 +1,8 @@
 ---
 layout: post
+preview_image: /diary/previews/2026-12-25-the-three-people-outside-the-photograph.jpg
+preview_alt: 'Earth rising above the lunar horizon, photographed from Apollo 8 in black and white.'
+preview_source: 'NASA Apollo 8 https://science.nasa.gov/earth/earth-observatory/earthrise-revisited-82693/'
 title: "The Three People Outside the Photograph"
 date: 2026-12-25
 description: "Why did three men who had travelled all the way to the Moon suddenly need a roll of colour film?"
