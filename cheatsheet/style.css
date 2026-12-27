@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#292929;--muted:#aaa;--mono:Consolas,monospace}
+body{margin:0;background:#090909;color:#fafafa;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:none}
+button{cursor:pointer}
+header{border-bottom:1px solid var(--line);background:#090909;position:sticky;top:0;z-index:2}
+header>div,.layout{width:min(1440px,94%);margin:auto;display:flex}
+header>div,.home,label,nav a,#filters,article>div{display:flex;align-items:center;gap:12px}
+header>div{height:76px;font-weight:600}
+.home b{background:white;color:black;letter-spacing:-1px;padding:6px 7px;border-radius:8px}
+.crumb{color:#666;margin:0 6px}
+label{margin-left:auto;border:1px solid #353535;border-radius:9px;background:#141414;padding:8px 12px;width:min(35vw,350px);color:#aaa;font-size:14px;font-weight:400}
+input{flex:1;min-width:0;outline:none;color:white}
+label:focus-within{border-color:white}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+kbd{border:1px solid #444;border-radius:4px;padding:0 6px}
+aside{width:215px;flex:none;border-right:1px solid var(--line);padding:40px 22px 0 0;position:sticky;top:76px;height:calc(100dvh - 76px);overflow:auto}
+small{font:600 11px var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+aside small{padding-left:13px}
+nav{margin-top:18px}
+nav a{padding:12px 14px;border-radius:8px;color:#bbb;font-weight:500;margin-bottom:5px}
+nav a:hover,#filters button:hover,article button:hover{background:#242424;color:white}
+nav img,#art img{filter:invert(1)}
+nav [aria-current],#filters [aria-pressed=true]{background:white!important;color:black!important}
+nav [aria-current] img{filter:none}
+main{padding:0 0 50px clamp(22px,4vw,64px);min-width:0;flex:1}
+#intro{position:relative;isolation:isolate;padding:42px 0 32px}
+#art{position:absolute;inset:0 0 0 auto;width:40%;background:radial-gradient(#3a3a3a 1px,transparent 1px) 0 0/12px 12px;mask-image:linear-gradient(90deg,transparent,black 42%,black 80%,transparent);display:grid;place-items:center;z-index:-1}
+#art img{width:135px;transform:translateX(14%);max-width:55%}
+h1{font-size:clamp(44px,5vw,76px);letter-spacing:-.055em;margin:10px 0;line-height:1.07}
+p{color:#bcbcbc;margin:0}
+#description{max-width:65%;font-size:16px}
+#docs{display:inline-block;font-weight:600;font-size:13px;margin-top:17px;border-bottom:1px solid #656565}
+#filters{gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 0}
+#filters button{font-size:13px;border:1px solid #333;padding:7px 15px;border-radius:22px;color:#ccc}
+h2{font-size:22px;letter-spacing:-.6px;margin:7px 0 16px}
+h2 span{color:#999;font:13px var(--mono);margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:34px}
+article{background:#141414;border:1px solid #2c2c2c;border-radius:13px;padding:19px;display:flex;flex-direction:column;min-width:0}
+article>div{justify-content:space-between}
+h3{font-size:17px;letter-spacing:-.35px;margin:0}
+article button{display:grid;place-items:center;padding:7px;border-radius:6px;color:#bbb}
+article p{font-size:14px;margin:6px 0 16px}
+pre{margin:auto 0 0;background:#080808;border:1px solid #242424;border-radius:7px;padding:15px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono);color:#ddd}
+strong{color:white}i{color:#999;font-style:normal}
+footer{font-size:12px;color:#999}
+#toast:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:white;color:black;padding:10px 20px;border-radius:9px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+@media(max-width:850px){
+.layout{display:block;width:92%}aside{position:static;width:100%;height:auto;border:0;padding:0}aside small{display:none}
+nav{display:flex;gap:5px;overflow:auto}nav a{white-space:nowrap;padding:9px 13px;font-size:14px;gap:8px}
+main{padding-left:0}#intro{padding:28px 0}#art img{width:90px}
+}
+@media(max-width:620px){
+header>div{height:auto;flex-wrap:wrap;padding:12px 0;gap:9px;font-size:14px;width:92%}
+label{width:100%}kbd{display:none}#description{font-size:14px;max-width:95%}
+#art{height:108px;width:29%}#art img{width:58px}h1{font-size:10vw}
+#filters button{padding:6px 11px}article{padding:14px}pre{font-size:13px;padding:11px}
+}

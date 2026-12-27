@@ -285,7 +285,11 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
-  </style>
+  .sheet-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:32px}
+    .sheet-links a{display:flex;align-items:center;gap:14px;border:1px solid #333;border-radius:12px;padding:20px;background:#101010;color:white}
+    .sheet-links img{filter:invert(1)}.sheet-links span{margin-left:auto;color:#aaa}.sheet-links a:hover{border-color:white}
+    @media(max-width:550px){.nav{flex-direction:column;justify-content:center;gap:5px}.nav-links{gap:12px}}
+        </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -296,6 +300,7 @@
         <a href="#experience">Journey</a>
         <a href="#projects">For fun</a>
         <a href="#interests">Off screen</a>
+        <a href="/cheatsheet/">Cheat sheets</a>
         <a href="diary/">Diary</a>
         <a href="#contact">Say hello ↗</a>
       </nav>
@@ -456,6 +461,14 @@
             <div class="project-link" aria-hidden="true">Take the challenge <span>↗</span></div>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="cheatsheets">
+      <div class="wrap">
+        <div class="eyebrow">Developer reference</div>
+        <h2><a href="/cheatsheet/">Cheat sheets ↗</a></h2>
+        <div class="sheet-links"><a href="/cheatsheet/#python"><img width="21" height="21" alt="" src="/cheatsheet/python.svg">Python <span>↗</span></a><a href="/cheatsheet/#gcp"><img width="21" height="21" alt="" src="/cheatsheet/googlecloud.svg">GCP <span>↗</span></a><a href="/cheatsheet/#javascript"><img width="21" height="21" alt="" src="/cheatsheet/javascript.svg">JavaScript <span>↗</span></a><a href="/cheatsheet/#dotnet"><img width="21" height="21" alt="" src="/cheatsheet/dotnet.svg">.NET <span>↗</span></a><a href="/cheatsheet/#css"><img width="21" height="21" alt="" src="/cheatsheet/css.svg">CSS <span>↗</span></a><a href="/cheatsheet/#react"><img width="21" height="21" alt="" src="/cheatsheet/react.svg">React JS <span>↗</span></a><a href="/cheatsheet/#nextjs"><img width="21" height="21" alt="" src="/cheatsheet/nextdotjs.svg">Next.js <span>↗</span></a><a href="/cheatsheet/#tailwind"><img width="21" height="21" alt="" src="/cheatsheet/tailwindcss.svg">Tailwind CSS <span>↗</span></a><a href="/cheatsheet/#cpp"><img width="21" height="21" alt="" src="/cheatsheet/cplusplus.svg">C++ <span>↗</span></a></div>
       </div>
     </section>
 
