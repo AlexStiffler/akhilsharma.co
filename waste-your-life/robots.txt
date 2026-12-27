@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexstiffler.github.io/waste-your-life/sitemap.xml

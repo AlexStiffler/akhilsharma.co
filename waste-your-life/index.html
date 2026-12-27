@@ -1,15 +1,146 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Waste Your Life in This Matrix</title>
-<meta name="description" content="How long can you stay in the Matrix? Track your time, unlock characters, and claim a certificate for it.">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<style>body{margin:0}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://waste-your-life-matrix.alkalipig32.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a100d">
+  <meta name="color-scheme" content="dark">
+  <title>Waste Your Life in This Matrix</title>
+  <meta name="description" content="How long can you stay in the Matrix? Track your time, unlock characters, and claim a certificate for it.">
+  <link rel="canonical" href="https://alexstiffler.github.io/waste-your-life/">
+  <link rel="icon" type="image/svg+xml" href="/waste-your-life/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Waste Your Life in This Matrix">
+  <meta property="og:description" content="How long can you stay in the Matrix? Track your time, unlock characters, and claim a certificate for it.">
+  <meta property="og:url" content="https://alexstiffler.github.io/waste-your-life/">
+  <meta property="og:image" content="https://alexstiffler.github.io/waste-your-life/matrix-social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Waste Your Life in This Matrix in muted green lettering over falling digital code.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Waste Your Life in This Matrix">
+  <meta name="twitter:description" content="How long can you stay in the Matrix? Track your time, unlock characters, and claim a certificate for it.">
+  <meta name="twitter:image" content="https://alexstiffler.github.io/waste-your-life/matrix-social-preview.png">
+  <meta name="twitter:image:alt" content="Waste Your Life in This Matrix in muted green lettering over falling digital code.">
+  <script type="module" crossorigin src="/waste-your-life/assets/index-BsPCRhbh.js"></script>
+  <link rel="stylesheet" crossorigin href="/waste-your-life/assets/index-C450mtX9.css">
 </head>
 <body>
-<!-- Keep the app on the origin authorized by its API. -->
-<iframe title="Waste Your Life in This Matrix" src="https://alexstiffler.github.io/waste-your-life/" allow="clipboard-write; fullscreen; web-share"></iframe>
+  <div class="matrix-background" aria-hidden="true">
+    <canvas id="matrix-rain" class="absolute inset-0 h-full w-full"></canvas>
+  </div>
+  <header class="top-bar">
+    <div class="shell flex min-h-17 items-center justify-between gap-3">
+      <a class="wordmark inline-flex items-center gap-3" href="./" aria-label="Waste Your Life home">
+        <span class="brand-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg></span>
+        WASTE YOUR LIFE
+      </a>
+      <a class="top-link inline-flex min-h-11 items-center gap-2 font-mono" href="#leaderboard">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 17v-6m6 6V4m6 13V8"/></svg>
+        Leaderboard
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell hero relative grid place-items-center text-center" aria-labelledby="title">
+      <button id="scene-motion" class="motion-control absolute right-0 top-4" type="button" hidden>Skip the Matrix</button>
+      <div class="intro min-w-0">
+        <p class="hero-description mb-4">The Matrix is running.</p>
+        <h1 id="title">Waste your life <span>in this Matrix.</span></h1>
+        <p class="tagline mb-7 mt-6">Track your lifetime in the simulation and unlock character milestones.</p>
+        <section class="personal" aria-labelledby="personal-label">
+          <h2 id="personal-label">Time in this session</h2>
+          <div id="personal-timer" class="personal-timer" role="timer" aria-live="off" aria-labelledby="personal-label">00:00:00</div>
+          <p id="quip" class="quip">You could be doing something meaningful right now.</p>
+          <p id="timing-status" class="notice" role="status" hidden></p>
+          <p id="lifetime" class="lifetime">Lifetime on this browser <span id="lifetime-value">00:00:00</span></p>
+        </section>
+        <button id="claim" data-claim class="primary-button inline-flex items-center gap-2.5" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 16H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7M7 8h9m-9 4h4"/><circle cx="17" cy="15.5" r="3"/><path d="M15 18V22l2-1 2 1v-4"/></svg>
+          Claim your certificate
+        </button>
+        <button type="button" data-open="achievements" class="hero-achievements mx-auto mt-5 w-full text-left" aria-describedby="achievement-next">
+          <span class="hero-achievements-heading">
+            <span>Achievements</span><span id="achievement-count">0 / 10 unlocked</span>
+          </span>
+          <span id="achievement-next" class="achievement-next">Next: Mouse at 00:01:00</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="world" aria-labelledby="world-label">
+        <div class="world-inner">
+          <h2 id="world-label">Total lifetime time on the board</h2>
+          <div id="world-timer" class="world-timer" role="timer" aria-live="off" aria-labelledby="world-label">
+            <span class="digit-group"><span id="days">—</span><small>d</small></span><span class="separator" aria-hidden="true">:</span>
+            <span class="digit-group"><span id="hours">—</span><small>h</small></span><span class="separator" aria-hidden="true">:</span>
+            <span class="digit-group"><span id="minutes">—</span><small>m</small></span><span class="separator" aria-hidden="true">:</span>
+            <span class="digit-group"><span id="seconds">—</span><small>s</small></span>
+          </div>
+          <div class="world-meta"><span id="active">Waiting for lifetime rankings</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="leaderboard" class="shell leaderboard scroll-mt-5" aria-labelledby="leaderboard-title">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
+        <div>
+          <h2 id="leaderboard-title">Top 10<span>.</span></h2>
+          <p class="ranking-intro mt-2">The highest lifetime totals recorded by participating browsers.</p>
+        </div>
+        <button class="secondary-button" type="button" data-claim>Join the leaderboard</button>
+      </div>
+      <div class="rankings rounded-xl">
+        <div class="ranking-row ranking-heading grid items-center gap-3 px-4 font-mono sm:px-6" aria-hidden="true">
+          <span>Rank</span><span>Name</span><span>Time</span>
+        </div>
+        <ol id="ranking-results" class="m-0 list-none p-0" aria-label="Ranked participants"></ol>
+        <p id="ranking-status" class="ranking-status px-4 py-7 sm:px-6" role="status">
+          Loading lifetime rankings…
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <p>No purpose. No productivity. No refunds.</p>
+    <div class="utilities">
+      <span class="footer-credit">Made with questionable amounts of awesomeness by Akhil Sharma.</span>
+    </div>
+  <a class="pizza-link" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza <span aria-hidden="true">↗</span></a></footer>
+
+  <dialog id="achievements" aria-labelledby="achievements-title">
+    <div class="dialog-heading"><h2 id="achievements-title">Achievements</h2><button class="close icon-button" type="button" data-close aria-label="Close">×</button></div>
+    <p>Unlock these Matrix characters with lifetime time on this browser.</p>
+    <ol id="milestones" class="milestones"></ol>
+  </dialog>
+
+  <dialog id="certificate" aria-labelledby="certificate-title">
+    <div class="dialog-heading"><h2 id="certificate-title">Certificate of Wasted Life</h2><button class="close icon-button" type="button" data-close aria-label="Close">×</button></div>
+    <p id="certificate-status" role="status"></p>
+    <form id="certificate-form" class="grid gap-3">
+      <label>Certificate name<input id="recipient" name="recipient" autocomplete="off" placeholder="Your name or nickname" maxlength="160" dir="auto" required></label>
+      <p class="detail">This name and your browser’s lifetime time are saved and can appear on the public leaderboard.</p>
+      <button id="issue" class="primary-button justify-self-start" type="submit">Generate my certificate</button>
+    </form>
+    <img id="certificate-preview" class="certificate-preview" alt="Preview of your personalised Certificate of Wasted Life" hidden>
+    <div id="certificate-actions" class="action-row" hidden>
+      <button id="png" type="button">Download PNG</button>
+      <button id="pdf" type="button">Download PDF</button>
+    </div>
+  </dialog>
+
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog-heading"><h2 id="privacy-title">Privacy</h2><button class="close icon-button" type="button" data-close aria-label="Close">×</button></div>
+    <p>We count eligible visible-session time. Browser visibility can’t tell us whether anyone is looking at the screen.</p>
+    <p>Your browser stores lifetime time and milestone progress.</p>
+    <p>Generating a certificate saves the name you enter, your browser’s random identifier, its lifetime time, and the certificate ID and date in the site’s data file. The leaderboard can display your name and time indefinitely. Clearing local progress resets the browser timer. Saved entries stay on the board.</p>
+    <p>Certificates are fictional and carry no accreditation.</p>
+    <button id="clear-local" type="button">Clear browser lifetime and achievements</button>
+    <p id="privacy-status" role="status"></p>
+  </dialog>
 </body>
 </html>
