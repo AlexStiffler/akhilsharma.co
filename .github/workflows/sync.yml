@@ -19,19 +19,28 @@ jobs:
         if: github.event.repository.name == 'bolo-bhai'
         with:
           node-version: 22
+      - uses: actions/setup-node@v6
+        if: github.event.repository.name == 'waste-your-life'
+        with:
+          node-version: 24
       - name: Package public files
         env:
           APP: ${{ github.event.repository.name }}
         run: |
           mkdir "$RUNNER_TEMP/public"
           case "$APP" in
+            waste-your-life)
+              npm ci
+              VITE_CERTIFICATE_API=https://waste-your-life-matrix.alkalipig32.chatgpt.site/waste-your-life/api/ npm run build
+              cp -R dist/. "$RUNNER_TEMP/public/"
+              ;;
             bolo-bhai)
               cd site
               npm ci
               node build.mjs --static
               cp -R dist/public/. "$RUNNER_TEMP/public/"
               ;;
-            pomodoro|still|password-challenge|say-the-thing)
+            tallest-wall|pomodoro|still|password-challenge|say-the-thing)
               rsync -r --exclude='.*' --exclude='/_push/' --exclude='/android-launcher/' \
                 --exclude='/compose-theme/' --exclude='*.md' --exclude='*.jsx' \
                 --exclude='package*.json' ./ "$RUNNER_TEMP/public/"
@@ -69,7 +78,7 @@ jobs:
           for attempt in {1..6}; do
             git fetch origin main
             git reset --hard FETCH_HEAD
-            latest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main | cut -f1)
+            latest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_REF" | cut -f1)
             test -n "$latest"
             if [[ "$latest" != "$GITHUB_SHA" ]]; then echo "Superseded by $latest"; exit 0; fi
             rsync -r --checksum --delete ../public/ "$APP/"
