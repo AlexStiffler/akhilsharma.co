@@ -6,6 +6,9 @@ layout: default
 <p class="meta">{{ page.date | date: "%A, %d %B %Y" }} · {{ content | number_of_words | plus: 199 | divided_by: 200 }} min read</p>
 <h1>{{ page.title | escape }}</h1>
 <small>{% for tag in page.tags %}#{{ tag | escape }} {% endfor %}</small>
+{% if page.preview_image %}
+<img src="{{ page.preview_image | relative_url | escape }}?v=e6664a4" alt="{{ page.preview_alt | escape }}" fetchpriority="high" style="display:block;width:100%;height:auto;margin:1.5rem 0;border-radius:12px">
+{% endif %}
 {{ content }}
 </article>
 <nav>
