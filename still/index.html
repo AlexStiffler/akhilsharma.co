@@ -6,7 +6,7 @@
 footer a.pizza-link,footer a.pizza-link:hover{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:30px;background:#b6cbb9;color:#101511;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;text-decoration:none;transition:filter .15s}
 footer a.pizza-link:hover{filter:brightness(1.1);text-decoration:underline;text-underline-offset:3px}
 footer a.pizza-link:focus-visible{outline:2px solid #b6cbb9;outline-offset:3px}
-body footer{flex-wrap:wrap;height:auto;min-height:80px;gap:14px;padding-block:18px}
+body footer{justify-content:center;flex-wrap:wrap;height:auto;min-height:80px;gap:14px;padding-block:18px}
 </style>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0c0c;color:#f4f4f0;font:16px Arial,sans-serif;--accent:#b6cbb9}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}header,footer,main{width:min(88%,1120px);margin:auto}header,footer,nav,.actions,.palette,.status{display:flex;align-items:center;justify-content:space-between;gap:24px}header,footer{height:86px;font-size:14px;border-bottom:1px solid #ffffff20}footer{border:0;border-top:1px solid #ffffff20;color:#b2bbb6}strong{font-size:24px;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:17px;height:17px;border-radius:50%;border:2px solid var(--accent);margin-right:10px;vertical-align:-1px}
@@ -56,7 +56,7 @@ summary{cursor:pointer;font-size:20px;padding:16px 0}details p{max-width:740px;m
 <details><summary>Can I go back to my old launcher?</summary><p>Yes. Choose your previous launcher under Settings → Apps → Default apps → Home app. You can then uninstall Still like any other app.</p></details>
 <details><summary>What does Still need access to?</summary><p>Still requests visibility into installed apps for the drawer, network status for the connection indicator and notification policy access for Do Not Disturb status. The launcher does not request internet permission.</p></details>
 <details><summary>Can I use the theme in my own app?</summary><p>The source includes Material 3 theme files for Jetpack Compose, XML resources and design tokens.</p><a href="https://github.com/AlexStiffler/still/archive/refs/heads/main.zip">Download source ↓</a></details></section>
-<footer><a href="https://akhilsharma.co/">By Akhil Sharma ↗</a><a class="pizza-link" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza <span aria-hidden="true">↗</span></a></footer>
+<footer><a class="pizza-link" href="https://buymeacoffee.com/alexawesome" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6Q12 0 21 6L12 22Z M5 9Q12 4 19 9"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>Buy me a pizza <span aria-hidden="true">↗</span></a></footer>
 <script>
 const q=s=>document.querySelector(s),colors={'Sage mist':'#a7b8a8','Bone white':'#f4f4f0','Warm amber':'#d4a574','Cool slate':'#9bb0c1'};
 let current=0;
