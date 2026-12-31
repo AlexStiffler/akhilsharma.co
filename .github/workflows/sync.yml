@@ -82,6 +82,7 @@ jobs:
             test -n "$latest"
             if [[ "$latest" != "$GITHUB_SHA" ]]; then echo "Superseded by $latest"; exit 0; fi
             rsync -r --checksum --delete ../public/ "$APP/"
+            if [ "$APP" != pomodoro ]; then python3 _push/enhance.py "$APP"; fi
             git add -A -- "$APP"
             if git diff --cached --quiet; then echo "Already current"; exit 0; fi
             git commit -m "Sync $APP from $GITHUB_REPOSITORY@$GITHUB_SHA"

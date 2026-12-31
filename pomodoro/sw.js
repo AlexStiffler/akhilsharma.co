@@ -1,5 +1,5 @@
 const prefix = 'akhil-pomodoro-'
-const cacheName = prefix + 'v4'
+const cacheName = prefix + 'v5'
 const base = self.registration.scope
 const assets = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','OFL.txt','guide/','afterglow.mp3','dawn-notes.mp3','night-ferry.mp3']
   .map(path => new URL(path, base).href)
