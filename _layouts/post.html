@@ -12,6 +12,10 @@ layout: default
 {{ content }}
 </article>
 <nav>
-{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+{% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
 {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
 </nav>
+{% if page.previous %}
+<div id="continuation" role="status"></div>
+<script defer src="{{ '/diary/scroll.js' | relative_url }}"></script>
+{% endif %}
